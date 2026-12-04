@@ -1,0 +1,898 @@
+/* ==========================================================================
+   GLOBAL UPCOMING TOURS ADVERTISEMENT SYSTEM
+   Matches Dodla's Tours & Travels Luxury Palette:
+   Deep Forest Green (#0A2E20 / #061F16), Ivory (#FAF6F0), Antique Gold (#D4AF37)
+   ========================================================================== */
+
+.dodla-ut-hidden {
+  display: none !important;
+}
+
+/* Lock scroll smoothly only when full modal is open */
+body.dodla-ut-modal-open {
+  overflow: hidden !important;
+}
+
+@keyframes dodlaUtDialogIn {
+  from {
+    opacity: 0.9;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dodlaUtCardInLeft {
+  from {
+    opacity: 0.85;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   1. CENTERED UPCOMING TOURS POPUP MODAL
+   ========================================================================== */
+.dodla-ut-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  background: rgba(6, 31, 22, 0.74);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  box-sizing: border-box;
+}
+
+.dodla-ut-dialog {
+  width: 100%;
+  max-width: 890px;
+  max-height: 92vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: linear-gradient(180deg, #FFFDF7 0%, #FAF3E3 100%);
+  border: 2px solid #D4AF37;
+  border-radius: 22px;
+  box-shadow: 0 26px 68px rgba(4, 20, 14, 0.56), 0 0 0 1px rgba(212, 175, 55, 0.28);
+  padding: 24px 40px 20px;
+  position: relative;
+  box-sizing: border-box;
+  animation: dodlaUtDialogIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  color: #0A2E20;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', 'Noto Sans Telugu', sans-serif);
+}
+
+.dodla-ut-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #0A2E20;
+  color: #FFFFFF;
+  border: 1.5px solid #D4AF37;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 6;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  padding: 0;
+}
+
+.dodla-ut-close:hover {
+  background: #D4AF37;
+  color: #061F16;
+  transform: rotate(90deg);
+}
+
+.dodla-ut-header {
+  text-align: center;
+  margin-bottom: 16px;
+  padding: 0 36px;
+}
+
+.dodla-ut-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.dodla-ut-ornament {
+  height: 2px;
+  width: 64px;
+  background: linear-gradient(90deg, transparent, #C5A059);
+  border-radius: 2px;
+}
+
+.dodla-ut-ornament.right {
+  background: linear-gradient(90deg, #C5A059, transparent);
+}
+
+.dodla-ut-heading {
+  font-family: var(--font-serif, 'Cinzel', 'Noto Sans Telugu', Georgia, serif);
+  font-size: clamp(22px, 2.5vw, 29px);
+  font-weight: 700;
+  color: #0A2E20;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.dodla-ut-subtitle {
+  font-size: 13.5px;
+  color: #1E382B;
+  margin: 0;
+  font-weight: 500;
+}
+
+.dodla-ut-carousel-wrap {
+  position: relative;
+}
+
+.dodla-ut-viewport {
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.dodla-ut-track {
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.dodla-ut-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 44% minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 2px;
+}
+
+.dodla-ut-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #0A2E20;
+  border: 1.5px solid #D4AF37;
+  box-shadow: 0 6px 18px rgba(6, 31, 22, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  padding: 0;
+}
+
+.dodla-ut-arrow.prev {
+  left: -20px;
+}
+
+.dodla-ut-arrow.next {
+  right: -20px;
+}
+
+.dodla-ut-arrow:hover:not(:disabled) {
+  background: #0A2E20;
+  color: #D4AF37;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.dodla-ut-arrow:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.dodla-ut-photo-wrap {
+  position: relative;
+  height: 292px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid #D4AF37;
+  background: #0A2E20;
+  box-shadow: 0 10px 26px rgba(6, 31, 22, 0.16);
+}
+
+.dodla-ut-photo-wrap::after {
+  content: "";
+  position: absolute;
+  top: -12%;
+  right: -24px;
+  width: 44px;
+  height: 124%;
+  border-left: 5px solid rgba(212, 175, 55, 0.85);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.dodla-ut-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dodla-ut-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.dodla-ut-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #B71C1C 0%, #D32F2F 100%);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 12px rgba(183, 28, 28, 0.26);
+  margin-bottom: 10px;
+}
+
+.dodla-ut-countdown.recurring {
+  background: linear-gradient(135deg, #0A2E20 0%, #15533A 100%);
+  border: 1px solid #D4AF37;
+  color: #F4D06F;
+}
+
+.dodla-ut-tour-title {
+  font-family: var(--font-serif, 'Cinzel', 'Noto Sans Telugu', Georgia, serif);
+  font-size: clamp(20px, 2.3vw, 27px);
+  font-weight: 700;
+  color: #0A2E20;
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+
+.dodla-ut-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1E382B;
+  margin-bottom: 14px;
+}
+
+.dodla-ut-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dodla-ut-meta-sep {
+  color: #C5A059;
+  font-weight: 400;
+}
+
+.dodla-ut-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.dodla-ut-thumb {
+  background: #FFFFFF;
+  border: 1px solid #E5D7B8;
+  border-radius: 9px;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(6, 31, 22, 0.05);
+}
+
+.dodla-ut-thumb img {
+  width: 100%;
+  height: 50px;
+  object-fit: cover;
+  display: block;
+}
+
+.dodla-ut-thumb span {
+  display: block;
+  padding: 4px 4px 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #0A2E20;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dodla-ut-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+
+.dodla-ut-btn-book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+  color: #FFFFFF !important;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none !important;
+  box-shadow: 0 6px 18px rgba(184, 134, 11, 0.34);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.dodla-ut-btn-book:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 10px 22px rgba(184, 134, 11, 0.42);
+}
+
+.dodla-ut-btn-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: 50px;
+  background: #FFFFFF;
+  color: #0A2E20 !important;
+  border: 1.5px solid #25D366;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none !important;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.14);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.dodla-ut-btn-wa:hover {
+  background: #25D366;
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+}
+
+.dodla-ut-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.dodla-ut-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50px;
+  border: 0;
+  padding: 0;
+  background: rgba(197, 160, 89, 0.45);
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.dodla-ut-dot.active {
+  width: 24px;
+  background: #0A2E20;
+}
+
+/* ==========================================================================
+   2. LEFT-BOTTOM FLOATING PROMOTIONAL CARD (FIXED ON SCROLL)
+   ========================================================================== */
+.dodla-ut-float-card {
+  position: fixed;
+  left: 18px;
+  right: auto;
+  top: auto;
+  bottom: 18px;
+  transform: none;
+  width: 236px;
+  z-index: 9940;
+  background: linear-gradient(180deg, #FFFDF7 0%, #FAF3E3 100%);
+  border: 2px solid #D4AF37;
+  border-radius: 16px;
+  box-shadow: 0 18px 42px rgba(6, 31, 22, 0.28), 0 0 0 1px rgba(212, 175, 55, 0.22);
+  overflow: hidden;
+  cursor: pointer;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', 'Noto Sans Telugu', sans-serif);
+  animation: dodlaUtCardInLeft 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  box-sizing: border-box;
+}
+
+.dodla-ut-float-card:hover {
+  box-shadow: 0 22px 48px rgba(6, 31, 22, 0.36), 0 0 0 2px rgba(212, 175, 55, 0.38);
+  border-color: #C5A059;
+}
+
+.dodla-ut-float-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: linear-gradient(90deg, #061F16 0%, #0E3D2A 100%);
+  padding: 8px 10px 8px 12px;
+  border-bottom: 1.5px solid #D4AF37;
+}
+
+.dodla-ut-float-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #F4D06F;
+  font-family: var(--font-serif, 'Cinzel', 'Noto Sans Telugu', Georgia, serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.dodla-ut-float-close {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.65);
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.dodla-ut-float-close:hover {
+  background: #D4AF37;
+  color: #061F16;
+}
+
+.dodla-ut-float-media-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.dodla-ut-float-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.dodla-ut-float-track {
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.dodla-ut-float-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.dodla-ut-float-img-wrap {
+  position: relative;
+  height: 112px;
+  width: 100%;
+  background: #0A2E20;
+  overflow: hidden;
+}
+
+.dodla-ut-float-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.dodla-ut-float-card:hover .dodla-ut-float-img {
+  transform: scale(1.04);
+}
+
+.dodla-ut-float-badge {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #B71C1C 0%, #D32F2F 100%);
+  color: #FFFFFF;
+  font-size: 10.5px;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.34);
+}
+
+.dodla-ut-float-badge.recurring {
+  background: linear-gradient(135deg, #061F16 0%, #114430 100%);
+  border: 1px solid #D4AF37;
+  color: #F4D06F;
+}
+
+.dodla-ut-float-counter {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  background: rgba(6, 31, 22, 0.78);
+  border: 1px solid rgba(212, 175, 55, 0.65);
+  color: #F4D06F;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 50px;
+  z-index: 3;
+  letter-spacing: 0.04em;
+}
+
+.dodla-ut-float-arrow {
+  position: absolute;
+  top: 44px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0A2E20;
+  border: 1px solid #D4AF37;
+  box-shadow: 0 3px 10px rgba(6, 31, 22, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 4;
+  padding: 0;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.dodla-ut-float-arrow.prev {
+  left: 6px;
+}
+
+.dodla-ut-float-arrow.next {
+  right: 6px;
+}
+
+.dodla-ut-float-arrow:hover:not(:disabled) {
+  background: #0A2E20;
+  color: #D4AF37;
+}
+
+.dodla-ut-float-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.dodla-ut-float-body {
+  padding: 10px 12px 10px;
+}
+
+.dodla-ut-float-title {
+  font-family: var(--font-serif, 'Cinzel', 'Noto Sans Telugu', Georgia, serif);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0A2E20;
+  line-height: 1.28;
+  margin: 0 0 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 34px;
+}
+
+.dodla-ut-float-date {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #1E382B;
+  margin-bottom: 9px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dodla-ut-float-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #0A2E20 0%, #144D36 100%);
+  color: #F4D06F;
+  font-weight: 700;
+  font-size: 12.5px;
+  cursor: pointer;
+  border: 1.5px solid #D4AF37;
+  box-shadow: 0 4px 12px rgba(6, 31, 22, 0.18);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.dodla-ut-float-card:hover .dodla-ut-float-btn {
+  background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+  color: #061F16;
+  transform: translateY(-1px);
+}
+
+.dodla-ut-float-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 12px 10px;
+}
+
+.dodla-ut-float-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dodla-ut-float-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50px;
+  border: 0;
+  padding: 0;
+  background: rgba(197, 160, 89, 0.45);
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.dodla-ut-float-dot.active {
+  width: 15px;
+  background: #0A2E20;
+}
+
+.dodla-ut-float-step {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #4E6B5E;
+}
+
+/* Short laptop viewport safety */
+@media (max-height: 760px) and (min-width: 601px) {
+  .dodla-ut-float-card {
+    top: auto;
+    bottom: 14px;
+    width: 222px;
+  }
+  .dodla-ut-float-img-wrap {
+    height: 92px;
+  }
+  .dodla-ut-float-arrow {
+    top: 34px;
+  }
+  .dodla-ut-float-body {
+    padding: 8px 10px 9px;
+  }
+}
+
+/* ==========================================================================
+   3. RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+   ========================================================================== */
+@media (max-width: 860px) {
+  .dodla-ut-dialog {
+    padding: 22px 26px 18px;
+  }
+  .dodla-ut-slide {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .dodla-ut-photo-wrap {
+    height: 205px;
+  }
+  .dodla-ut-photo-wrap::after {
+    display: none;
+  }
+  .dodla-ut-arrow.prev {
+    left: 8px;
+    top: 102px;
+  }
+  .dodla-ut-arrow.next {
+    right: 8px;
+    top: 102px;
+  }
+  .dodla-ut-float-card {
+    left: 12px;
+    bottom: 14px;
+    top: auto;
+    width: 214px;
+  }
+  .dodla-ut-float-img-wrap {
+    height: 90px;
+  }
+  .dodla-ut-float-arrow {
+    top: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .dodla-ut-modal {
+    padding: 10px;
+    width: 100vw;
+    max-width: 100vw;
+    left: 0;
+    right: auto;
+  }
+  .dodla-ut-dialog {
+    width: 100%;
+    max-width: calc(100vw - 20px);
+    padding: 18px 14px 16px;
+    border-radius: 18px;
+  }
+  .dodla-ut-header {
+    padding: 0 38px;
+    margin-bottom: 12px;
+  }
+  .dodla-ut-ornament {
+    display: none;
+  }
+  .dodla-ut-heading {
+    font-size: 20px;
+  }
+  .dodla-ut-subtitle {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .dodla-ut-slide,
+  .dodla-ut-info,
+  .dodla-ut-photo-wrap {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .dodla-ut-photo-wrap {
+    height: 170px;
+  }
+  .dodla-ut-tour-title {
+    font-size: 19px;
+    word-break: break-word;
+  }
+  .dodla-ut-thumbs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dodla-ut-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .dodla-ut-btn-book,
+  .dodla-ut-btn-wa {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .dodla-ut-arrow {
+    width: 32px;
+    height: 32px;
+  }
+  .dodla-ut-arrow.prev {
+    left: 6px;
+    top: 85px;
+  }
+  .dodla-ut-arrow.next {
+    right: 6px;
+    top: 85px;
+  }
+
+  /* On mobile: compact horizontal left-side floating card at bottom-left,
+     preserving 76px clearance on the right so untouched WhatsApp & BackToTop buttons never collide */
+  @keyframes dodlaUtCardInMobile {
+    from {
+      opacity: 0.85;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .dodla-ut-float-card {
+    top: auto;
+    bottom: 12px;
+    left: 10px;
+    right: 76px;
+    width: auto;
+    max-width: calc(100vw - 86px);
+    transform: none;
+    animation: dodlaUtCardInMobile 0.25s ease forwards;
+  }
+  .dodla-ut-float-top {
+    padding: 5px 8px 5px 10px;
+  }
+  .dodla-ut-float-kicker {
+    font-size: 10px;
+  }
+  .dodla-ut-float-close {
+    width: 20px;
+    height: 20px;
+  }
+  .dodla-ut-float-slide {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .dodla-ut-float-img-wrap {
+    height: auto;
+    min-height: 82px;
+  }
+  .dodla-ut-float-badge {
+    left: 4px;
+    right: 4px;
+    bottom: 4px;
+    padding: 2px 4px;
+    font-size: 9px;
+    white-space: nowrap;
+    justify-content: center;
+    text-align: center;
+  }
+  .dodla-ut-float-counter {
+    display: none;
+  }
+  .dodla-ut-float-arrow {
+    width: 20px;
+    height: 20px;
+    top: 30px;
+  }
+  .dodla-ut-float-arrow.prev {
+    left: 4px;
+  }
+  .dodla-ut-float-arrow.next {
+    left: 64px;
+    right: auto;
+  }
+  .dodla-ut-float-body {
+    padding: 7px 9px 7px;
+    min-width: 0;
+  }
+  .dodla-ut-float-title {
+    font-size: 12.5px;
+    margin-bottom: 3px;
+    min-height: 0;
+    -webkit-line-clamp: 1;
+  }
+  .dodla-ut-float-date {
+    font-size: 10.5px;
+    margin-bottom: 6px;
+  }
+  .dodla-ut-float-btn {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+  .dodla-ut-float-footer {
+    padding: 0 9px 6px;
+  }
+}

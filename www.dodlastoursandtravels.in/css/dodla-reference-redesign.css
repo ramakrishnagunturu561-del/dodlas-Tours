@@ -228,10 +228,12 @@ img {
   flex-wrap: nowrap !important;
   align-items: center !important;
   justify-content: space-between !important;
-  padding: 10px 0 !important;
+  min-height: 88px !important;
+  padding: 12px 0 !important;
   position: relative !important;
   width: 100% !important;
-  gap: 12px !important;
+  gap: 16px !important;
+  box-sizing: border-box !important;
 }
 
 .luxury-brand {
@@ -247,10 +249,10 @@ img {
 .luxury-navbar .original-brand-logo,
 .luxury-brand .original-brand-logo,
 .luxury-brand img {
-  height: 44px !important;
-  max-height: 46px !important;
+  height: 60px !important;
+  max-height: 62px !important;
   width: auto !important;
-  max-width: 170px !important;
+  max-width: 240px !important;
   object-fit: contain !important;
   display: block !important;
   transition: transform 0.25s ease !important;
@@ -1818,29 +1820,31 @@ table {
     padding-right: 16px !important;
   }
   .luxury-navbar {
-    gap: 8px !important;
+    min-height: 84px !important;
+    gap: 10px !important;
   }
   .luxury-navbar .original-brand-logo,
   .luxury-brand .original-brand-logo,
   .luxury-brand img {
-    max-width: 145px !important;
-    height: 40px !important;
+    max-width: 210px !important;
+    max-height: 56px !important;
+    height: 54px !important;
   }
   .luxury-nav-menu {
-    gap: 2px !important;
+    gap: 4px !important;
   }
   .luxury-nav-link {
-    padding: 5px 8px !important;
-    font-size: 12.5px !important;
+    padding: 7px 10px !important;
+    font-size: 14px !important;
   }
   .luxury-nav-item.active .luxury-nav-link,
   .luxury-nav-link.active {
-    padding: 5px 10px !important;
+    padding: 7px 12px !important;
   }
   .luxury-nav-cta .btn-gold-pill {
-    padding: 7px 14px !important;
-    font-size: 12px !important;
-    gap: 4px !important;
+    padding: 10px 18px !important;
+    font-size: 13.5px !important;
+    gap: 6px !important;
   }
 }
 
@@ -1848,6 +1852,7 @@ table {
 @media (max-width: 1080px) {
   .luxury-navbar {
     position: relative !important;
+    min-height: 76px !important;
     padding: 10px 0 !important;
   }
 
@@ -1859,9 +1864,9 @@ table {
   .original-brand-logo,
   .luxury-navbar .original-brand-logo,
   .luxury-brand img {
-    max-height: 42px !important;
-    max-width: 160px !important;
-    height: auto !important;
+    max-height: 56px !important;
+    max-width: 215px !important;
+    height: 54px !important;
     width: auto !important;
   }
 
@@ -2223,15 +2228,22 @@ table {
   }
 
   /* Navbar Brand & Buttons */
-  .original-brand-logo {
-    max-height: 38px !important;
-    max-width: 155px !important;
+  .luxury-navbar {
+    min-height: 70px !important;
+    padding: 8px 0 !important;
+  }
+  .original-brand-logo,
+  .luxury-navbar .original-brand-logo,
+  .luxury-brand img {
+    height: 48px !important;
+    max-height: 50px !important;
+    max-width: 190px !important;
   }
 
   .luxury-nav-cta .btn-gold-pill {
-    padding: 7px 12px !important;
-    font-size: 11.5px !important;
-    gap: 4px !important;
+    padding: 9px 15px !important;
+    font-size: 13px !important;
+    gap: 5px !important;
   }
 
   /* Single Column Destination & Package Cards */
@@ -2369,9 +2381,12 @@ table {
 
 /* Ultra-Narrow Screens (380px / 320px / 311px) */
 @media (max-width: 380px) {
-  .original-brand-logo {
-    max-height: 32px !important;
-    max-width: 130px !important;
+  .original-brand-logo,
+  .luxury-navbar .original-brand-logo,
+  .luxury-brand img {
+    height: 42px !important;
+    max-height: 44px !important;
+    max-width: 160px !important;
   }
 
   .luxury-nav-cta {
@@ -4726,12 +4741,15 @@ h4.reservation-room_name,
 }
 
 /* Navbar active state: Forest green pill */
+.luxury-nav-menu {
+  gap: 8px !important;
+}
 .luxury-nav-item.active > .luxury-nav-link,
 .luxury-nav-link.active {
   background: #0A2E20 !important;
   color: #FFFFFF !important;
   border-radius: 50px !important;
-  padding: 6px 12px !important;
+  padding: 9px 16px !important;
   white-space: nowrap !important;
   box-shadow: 0 4px 14px rgba(10, 46, 32, 0.25) !important;
 }
@@ -4739,15 +4757,15 @@ h4.reservation-room_name,
   color: #0A2E20 !important;
   font-weight: 600 !important;
   white-space: nowrap !important;
-  padding: 6px 10px !important;
-  font-size: 13.5px !important;
+  padding: 9px 13px !important;
+  font-size: 16px !important;
   transition: all 0.25s ease !important;
 }
 .luxury-nav-link:hover {
   color: #D4AF37 !important;
 }
 
-/* Gold CTA Button in Nav (Compact & single-row fit) */
+/* Gold CTA Button in Nav (Balanced prominent desktop sizing) */
 .luxury-nav-cta .btn-gold-pill {
   background: linear-gradient(135deg, #D4AF37 0%, #C5A059 100%) !important;
   color: #061F16 !important;
@@ -4758,10 +4776,10 @@ h4.reservation-room_name,
   transition: all 0.3s ease !important;
   display: inline-flex !important;
   align-items: center !important;
-  gap: 6px !important;
+  gap: 8px !important;
   text-decoration: none !important;
-  padding: 8px 16px !important;
-  font-size: 12.5px !important;
+  padding: 12px 24px !important;
+  font-size: 15px !important;
   white-space: nowrap !important;
   line-height: 1.2 !important;
 }
@@ -5569,30 +5587,137 @@ html.dodla-lang-te .hero-title-group,
   margin-bottom: 14px !important;
 }
 
-/* Prevent Telugu nav items from overflowing - spacing and size optimization */
+/* Cascade-safe responsive laptop, tablet & mobile sizing after line 4729 overrides */
+@media (max-width: 1360px) and (min-width: 1081px) {
+  .luxury-navbar {
+    min-height: 84px !important;
+    gap: 10px !important;
+  }
+  .luxury-navbar .original-brand-logo,
+  .luxury-brand .original-brand-logo,
+  .luxury-brand img {
+    height: 54px !important;
+    max-height: 56px !important;
+    max-width: 195px !important;
+  }
+  .luxury-nav-menu {
+    gap: 4px !important;
+  }
+  .luxury-nav-link {
+    font-size: 14px !important;
+    padding: 7px 10px !important;
+  }
+  .luxury-nav-item.active > .luxury-nav-link,
+  .luxury-nav-link.active {
+    padding: 7px 12px !important;
+  }
+  .luxury-nav-cta .btn-gold-pill {
+    padding: 10px 16px !important;
+    font-size: 13.5px !important;
+    gap: 6px !important;
+  }
+}
+
+@media (max-width: 1080px) {
+  .luxury-navbar {
+    min-height: 76px !important;
+    padding: 10px 0 !important;
+    gap: 10px !important;
+  }
+  .luxury-navbar .original-brand-logo,
+  .luxury-brand .original-brand-logo,
+  .luxury-brand img {
+    height: 52px !important;
+    max-height: 54px !important;
+    max-width: 195px !important;
+  }
+  .luxury-nav-cta .btn-gold-pill {
+    padding: 10px 18px !important;
+    font-size: 13.5px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .luxury-navbar {
+    min-height: 68px !important;
+    padding: 8px 0 !important;
+    gap: 8px !important;
+  }
+  .luxury-brand {
+    margin-right: auto !important;
+    flex-shrink: 0 !important;
+  }
+  .luxury-navbar .original-brand-logo,
+  .luxury-brand .original-brand-logo,
+  .luxury-brand img {
+    height: 36px !important;
+    max-height: 38px !important;
+    max-width: 126px !important;
+  }
+  .luxury-nav-cta {
+    gap: 6px !important;
+    margin-left: 0 !important;
+  }
+  .luxury-nav-cta .luxury-lang-switch {
+    margin-right: 2px !important;
+    padding: 2px 5px !important;
+  }
+  .luxury-nav-cta .luxury-lang-switch .lang-btn {
+    padding: 3px 6px !important;
+    font-size: 11px !important;
+  }
+  .luxury-nav-cta .btn-gold-pill {
+    padding: 7px 11px !important;
+    font-size: 11.5px !important;
+    gap: 4px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  html.dodla-lang-te .luxury-nav-cta .btn-gold-pill,
+  .dodla-lang-te .luxury-nav-cta .btn-gold-pill {
+    padding: 7px 10px !important;
+    font-size: 11px !important;
+  }
+}
+
+/* Prevent Telugu nav items from overflowing while keeping generous readable sizing */
 html.dodla-lang-te .luxury-nav-menu,
 .dodla-lang-te .luxury-nav-menu {
   gap: 2px !important;
 }
 html.dodla-lang-te .luxury-nav-link,
 .dodla-lang-te .luxury-nav-link {
-  font-size: 12.5px !important;
-  padding: 5px 8px !important;
+  font-size: 14.5px !important;
+  padding: 8px 8px !important;
   letter-spacing: 0 !important;
 }
+html.dodla-lang-te .luxury-nav-item.active > .luxury-nav-link,
 html.dodla-lang-te .luxury-nav-item.active .luxury-nav-link,
 html.dodla-lang-te .luxury-nav-link.active,
+.dodla-lang-te .luxury-nav-item.active > .luxury-nav-link,
 .dodla-lang-te .luxury-nav-item.active .luxury-nav-link,
 .dodla-lang-te .luxury-nav-link.active {
-  padding: 5px 10px !important;
-  font-size: 12.5px !important;
+  padding: 8px 11px !important;
+  font-size: 14.5px !important;
+}
+html.dodla-lang-te .luxury-nav-cta .btn-gold-pill,
+.dodla-lang-te .luxury-nav-cta .btn-gold-pill {
+  padding: 11px 16px !important;
+  font-size: 13.5px !important;
+  gap: 6px !important;
 }
 
-@media (max-width: 1280px) {
+@media (max-width: 1360px) and (min-width: 1081px) {
   html.dodla-lang-te .luxury-nav-link,
   .dodla-lang-te .luxury-nav-link {
-    font-size: 11.5px !important;
-    padding: 4px 6px !important;
+    font-size: 12.5px !important;
+    padding: 6px 7px !important;
+  }
+  html.dodla-lang-te .luxury-nav-cta .btn-gold-pill,
+  .dodla-lang-te .luxury-nav-cta .btn-gold-pill {
+    padding: 9px 13px !important;
+    font-size: 12.5px !important;
   }
 }
 
