@@ -2852,7 +2852,8 @@
   "Get Directions": "మార్గం చూడండి",
   "Get Directions →": "మార్గం చూడండి →",
   "Head Office Location": "ప్రధాన కార్యాలయ లొకేషన్",
-  "Shop No. NB 39, Kaleswara Rao Market (Upstairs), Opp. Vasthralatha": "షాప్ నెం. NB 39, కాళేశ్వరరావు మార్కెట్ (పై అంతస్తు), వస్త్రలత ఎదురుగా"
+  "Shop No. NB 39, Kaleswara Rao Market (Upstairs), Opp. Vasthralatha": "షాప్ నెం. NB 39, కాళేశ్వరరావు మార్కెట్ (పై అంతస్తు), వస్త్రలత ఎదురుగా",
+  "Shop No : NB39, Kaleswarao Market Rd, opp. Vastarlatha, 1 Town, Kaleswara Rao Market, Tarapet, Vijayawada, Andhra Pradesh 520001": "షాప్ నెం : NB39, కాళేశ్వరరావు మార్కెట్ రోడ్, వస్త్రలత ఎదురుగా, 1 టౌన్, కాళేశ్వరరావు మార్కెట్, తారాపేట, విజయవాడ, ఆంధ్రప్రదేశ్ 520001"
 };
 
   var origBlockHtml = new WeakMap();
