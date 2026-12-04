@@ -2851,7 +2851,8 @@
   "Open in Google Maps →": "గూగుల్ మ్యాప్స్‌లో తెరవండి →",
   "Get Directions": "మార్గం చూడండి",
   "Get Directions →": "మార్గం చూడండి →",
-  "Head Office Location": "ప్రధాన కార్యాలయ లొకేషన్"
+  "Head Office Location": "ప్రధాన కార్యాలయ లొకేషన్",
+  "Shop No. NB 39, Kaleswara Rao Market (Upstairs), Opp. Vasthralatha": "షాప్ నెం. NB 39, కాళేశ్వరరావు మార్కెట్ (పై అంతస్తు), వస్త్రలత ఎదురుగా"
 };
 
   var origBlockHtml = new WeakMap();
