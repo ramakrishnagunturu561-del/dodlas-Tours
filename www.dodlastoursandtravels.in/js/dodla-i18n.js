@@ -2845,7 +2845,13 @@
   "✦ Sacred Day 15": "✦ పవిత్ర దినం 15",
   "Click card for Day 15 →": "తరువాతి రోజు 15 కోసం క్లిక్ చేయండి →",
   "✦ Sacred Day 16": "✦ పవిత్ర దినం 16",
-  "Click card for Day 16 →": "తరువాతి రోజు 16 కోసం క్లిక్ చేయండి →"
+  "Click card for Day 16 →": "తరువాతి రోజు 16 కోసం క్లిక్ చేయండి →",
+  "Follow Us": "మమ్మల్ని అనుసరించండి",
+  "Open in Google Maps": "గూగుల్ మ్యాప్స్‌లో తెరవండి",
+  "Open in Google Maps →": "గూగుల్ మ్యాప్స్‌లో తెరవండి →",
+  "Get Directions": "మార్గం చూడండి",
+  "Get Directions →": "మార్గం చూడండి →",
+  "Head Office Location": "ప్రధాన కార్యాలయ లొకేషన్"
 };
 
   var origBlockHtml = new WeakMap();
