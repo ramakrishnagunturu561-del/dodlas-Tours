@@ -215,10 +215,10 @@ img {
 
 .luxury-navbar-wrap .luxury-container,
 .luxury-topbar .luxury-container {
-  max-width: 1440px !important;
-  width: 100% !important;
-  padding-left: 24px !important;
-  padding-right: 24px !important;
+  width: 95% !important;
+  max-width: 95% !important;
+  padding-left: 8px !important;
+  padding-right: 8px !important;
   box-sizing: border-box !important;
 }
 
@@ -317,7 +317,7 @@ img {
   gap: 3px !important;
   padding: 6px 10px !important;
   font-size: 13.5px !important;
-  font-weight: 600 !important;
+  font-weight: 700 !important;
   color: #0A2E20 !important;
   border-radius: 50px !important;
   text-decoration: none !important;
@@ -4727,9 +4727,11 @@ h4.reservation-room_name,
 }
 .luxury-topbar-item {
   color: #E1EFEA !important;
+  font-weight: 600 !important;
 }
 .luxury-topbar-item a {
   color: #FFFFFF !important;
+  font-weight: 600 !important;
   transition: color 0.25s ease;
 }
 .luxury-topbar-item a:hover {
@@ -4740,32 +4742,51 @@ h4.reservation-room_name,
   letter-spacing: 0.12em !important;
 }
 
-/* Navbar active state: Forest green pill */
-.luxury-nav-menu {
+/* Navbar unified desktop sizing (identical in English & Telugu) */
+.luxury-navbar {
+  min-height: 92px !important;
+  padding: 12px 0 !important;
   gap: 8px !important;
+}
+.luxury-navbar .original-brand-logo,
+.luxury-brand .original-brand-logo,
+.luxury-brand img {
+  height: 54px !important;
+  max-height: 56px !important;
+  width: auto !important;
+  max-width: 176px !important;
+  object-fit: contain !important;
+}
+.luxury-nav-menu {
+  gap: 3px !important;
 }
 .luxury-nav-item.active > .luxury-nav-link,
 .luxury-nav-link.active {
   background: #0A2E20 !important;
   color: #FFFFFF !important;
+  font-weight: 700 !important;
   border-radius: 50px !important;
-  padding: 9px 16px !important;
+  padding: 8px 12px !important;
+  font-size: 18px !important;
+  line-height: 1.25 !important;
   white-space: nowrap !important;
   box-shadow: 0 4px 14px rgba(10, 46, 32, 0.25) !important;
 }
 .luxury-nav-link {
   color: #0A2E20 !important;
-  font-weight: 600 !important;
+  font-weight: 700 !important;
   white-space: nowrap !important;
-  padding: 9px 13px !important;
-  font-size: 16px !important;
+  padding: 8px 8px !important;
+  font-size: 18px !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0 !important;
   transition: all 0.25s ease !important;
 }
 .luxury-nav-link:hover {
   color: #D4AF37 !important;
 }
 
-/* Gold CTA Button in Nav (Balanced prominent desktop sizing) */
+/* Gold CTA Button in Nav (Identical balanced sizing in English & Telugu) */
 .luxury-nav-cta .btn-gold-pill {
   background: linear-gradient(135deg, #D4AF37 0%, #C5A059 100%) !important;
   color: #061F16 !important;
@@ -4776,10 +4797,14 @@ h4.reservation-room_name,
   transition: all 0.3s ease !important;
   display: inline-flex !important;
   align-items: center !important;
-  gap: 8px !important;
+  justify-content: center !important;
+  gap: 7px !important;
   text-decoration: none !important;
-  padding: 12px 24px !important;
-  font-size: 15px !important;
+  padding: 11px 18px !important;
+  min-width: 162px !important;
+  height: 46px !important;
+  box-sizing: border-box !important;
+  font-size: 16px !important;
   white-space: nowrap !important;
   line-height: 1.2 !important;
 }
@@ -5317,24 +5342,34 @@ h4.reservation-room_name,
   font-weight: 700 !important;
   text-transform: uppercase !important;
   letter-spacing: 0.12em !important;
-  font-size: 11.5px !important;
-  padding: 5px 14px !important;
+  font-size: 13px !important;
+  padding: 6px 16px !important;
   border-radius: 50px !important;
   display: inline-block !important;
-  margin-bottom: 12px !important;
+  margin-bottom: 14px !important;
 }
 .inner-banner-title {
   color: #FFFFFF !important;
   font-family: var(--font-serif) !important;
-  font-size: 38px !important;
+  font-size: 40px !important;
   font-weight: 700 !important;
-  margin: 0 0 10px !important;
+  margin: 0 0 12px !important;
+  line-height: 1.25 !important;
 }
 .inner-banner-desc {
   color: #E1EFEA !important;
-  font-size: 15px !important;
-  max-width: 720px !important;
-  line-height: 1.6 !important;
+  font-size: 17px !important;
+  max-width: 780px !important;
+  margin: 0 auto !important;
+  line-height: 1.65 !important;
+}
+@media (max-width: 768px) {
+  .inner-banner-title {
+    font-size: 30px !important;
+  }
+  .inner-banner-desc {
+    font-size: 16px !important;
+  }
 }
 .inner-banner-breadcrumbs {
   margin-top: 18px !important;
@@ -5587,10 +5622,60 @@ html.dodla-lang-te .hero-title-group,
   margin-bottom: 14px !important;
 }
 
-/* Cascade-safe responsive laptop, tablet & mobile sizing after line 4729 overrides */
-@media (max-width: 1360px) and (min-width: 1081px) {
+/* Cascade-safe responsive desktop, tablet & mobile header sizing (100% consistent in EN & Telugu) */
+@media (max-width: 1520px) and (min-width: 1351px) {
+  .luxury-navbar-wrap .luxury-container,
+  .luxury-topbar .luxury-container {
+    width: 97% !important;
+    max-width: 97% !important;
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
   .luxury-navbar {
-    min-height: 84px !important;
+    min-height: 90px !important;
+    gap: 4px !important;
+  }
+  .luxury-navbar .original-brand-logo,
+  .luxury-brand .original-brand-logo,
+  .luxury-brand img {
+    height: 50px !important;
+    max-height: 52px !important;
+    max-width: 164px !important;
+  }
+  .luxury-nav-menu {
+    gap: 1px !important;
+  }
+  .luxury-nav-link {
+    font-size: 18px !important;
+    padding: 8px 5px !important;
+    letter-spacing: 0 !important;
+  }
+  .luxury-nav-item.active > .luxury-nav-link,
+  .luxury-nav-link.active {
+    font-size: 18px !important;
+    padding: 8px 9px !important;
+  }
+  .luxury-nav-cta .btn-gold-pill {
+    padding: 10px 14px !important;
+    min-width: 144px !important;
+    height: 44px !important;
+    font-size: 15.5px !important;
+    gap: 5px !important;
+  }
+}
+
+/* Tablet & Compact Laptop Drawer Header (1350px & below) — keeps 18px menu items without overflow in either language */
+@media (max-width: 1350px) {
+  .luxury-navbar-wrap .luxury-container,
+  .luxury-topbar .luxury-container {
+    width: 95% !important;
+    max-width: 95% !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+  .luxury-navbar {
+    min-height: 82px !important;
+    padding: 10px 0 !important;
     gap: 10px !important;
   }
   .luxury-navbar .original-brand-logo,
@@ -5598,48 +5683,66 @@ html.dodla-lang-te .hero-title-group,
   .luxury-brand img {
     height: 54px !important;
     max-height: 56px !important;
-    max-width: 195px !important;
+    max-width: 185px !important;
+  }
+  .mobile-nav-toggle {
+    display: flex !important;
   }
   .luxury-nav-menu {
-    gap: 4px !important;
+    display: none !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    background: #FFFFFF !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 16px 20px 24px !important;
+    box-shadow: 0 16px 36px rgba(6, 31, 22, 0.16) !important;
+    border-top: 1px solid #EFEAE3 !important;
+    border-bottom: 3px solid #D4AF37 !important;
+    border-radius: 0 0 16px 16px !important;
+    z-index: 99999 !important;
+    max-height: calc(85vh - 70px) !important;
+    overflow-y: auto !important;
+    gap: 0 !important;
   }
-  .luxury-nav-link {
-    font-size: 14px !important;
-    padding: 7px 10px !important;
+  .luxury-nav-menu.mobile-open {
+    display: flex !important;
   }
+  .luxury-nav-item {
+    width: 100% !important;
+    border-bottom: 1px solid #F4ECE1 !important;
+    padding: 0 !important;
+    position: static !important;
+  }
+  .luxury-nav-item:last-child {
+    border-bottom: none !important;
+  }
+  .luxury-nav-link,
   .luxury-nav-item.active > .luxury-nav-link,
   .luxury-nav-link.active {
-    padding: 7px 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    padding: 13px 10px !important;
+    font-size: 18px !important;
+    border-radius: 8px !important;
+    box-sizing: border-box !important;
   }
   .luxury-nav-cta .btn-gold-pill {
-    padding: 10px 16px !important;
-    font-size: 13.5px !important;
-    gap: 6px !important;
-  }
-}
-
-@media (max-width: 1080px) {
-  .luxury-navbar {
-    min-height: 76px !important;
-    padding: 10px 0 !important;
-    gap: 10px !important;
-  }
-  .luxury-navbar .original-brand-logo,
-  .luxury-brand .original-brand-logo,
-  .luxury-brand img {
-    height: 52px !important;
-    max-height: 54px !important;
-    max-width: 195px !important;
-  }
-  .luxury-nav-cta .btn-gold-pill {
-    padding: 10px 18px !important;
-    font-size: 13.5px !important;
+    padding: 11px 18px !important;
+    min-width: 156px !important;
+    height: 44px !important;
+    font-size: 15.5px !important;
   }
 }
 
 @media (max-width: 768px) {
   .luxury-navbar {
-    min-height: 68px !important;
+    min-height: 70px !important;
     padding: 8px 0 !important;
     gap: 8px !important;
   }
@@ -5650,9 +5753,9 @@ html.dodla-lang-te .hero-title-group,
   .luxury-navbar .original-brand-logo,
   .luxury-brand .original-brand-logo,
   .luxury-brand img {
-    height: 36px !important;
-    max-height: 38px !important;
-    max-width: 126px !important;
+    height: 42px !important;
+    max-height: 44px !important;
+    max-width: 150px !important;
   }
   .luxury-nav-cta {
     gap: 6px !important;
@@ -5664,60 +5767,14 @@ html.dodla-lang-te .hero-title-group,
   }
   .luxury-nav-cta .luxury-lang-switch .lang-btn {
     padding: 3px 6px !important;
-    font-size: 11px !important;
+    font-size: 11.5px !important;
   }
   .luxury-nav-cta .btn-gold-pill {
-    padding: 7px 11px !important;
-    font-size: 11.5px !important;
-    gap: 4px !important;
-  }
-}
-
-@media (max-width: 768px) {
-  html.dodla-lang-te .luxury-nav-cta .btn-gold-pill,
-  .dodla-lang-te .luxury-nav-cta .btn-gold-pill {
-    padding: 7px 10px !important;
-    font-size: 11px !important;
-  }
-}
-
-/* Prevent Telugu nav items from overflowing while keeping generous readable sizing */
-html.dodla-lang-te .luxury-nav-menu,
-.dodla-lang-te .luxury-nav-menu {
-  gap: 2px !important;
-}
-html.dodla-lang-te .luxury-nav-link,
-.dodla-lang-te .luxury-nav-link {
-  font-size: 14.5px !important;
-  padding: 8px 8px !important;
-  letter-spacing: 0 !important;
-}
-html.dodla-lang-te .luxury-nav-item.active > .luxury-nav-link,
-html.dodla-lang-te .luxury-nav-item.active .luxury-nav-link,
-html.dodla-lang-te .luxury-nav-link.active,
-.dodla-lang-te .luxury-nav-item.active > .luxury-nav-link,
-.dodla-lang-te .luxury-nav-item.active .luxury-nav-link,
-.dodla-lang-te .luxury-nav-link.active {
-  padding: 8px 11px !important;
-  font-size: 14.5px !important;
-}
-html.dodla-lang-te .luxury-nav-cta .btn-gold-pill,
-.dodla-lang-te .luxury-nav-cta .btn-gold-pill {
-  padding: 11px 16px !important;
-  font-size: 13.5px !important;
-  gap: 6px !important;
-}
-
-@media (max-width: 1360px) and (min-width: 1081px) {
-  html.dodla-lang-te .luxury-nav-link,
-  .dodla-lang-te .luxury-nav-link {
+    padding: 8px 12px !important;
+    min-width: 0 !important;
+    height: 36px !important;
     font-size: 12.5px !important;
-    padding: 6px 7px !important;
-  }
-  html.dodla-lang-te .luxury-nav-cta .btn-gold-pill,
-  .dodla-lang-te .luxury-nav-cta .btn-gold-pill {
-    padding: 9px 13px !important;
-    font-size: 12.5px !important;
+    gap: 5px !important;
   }
 }
 
@@ -5838,477 +5895,228 @@ html.dodla-lang-te .hero-cinematic-stats-row,
 }
 
 /* ==========================================================================
-   PILGRIMAGE SQUARE SLIDE PRESENTATION (1:1 Aspect Ratio Presentation Stepper)
-   One Day at a Time • Slide / Presentation Transitions • Centered Square Card
+   PILGRIMAGE DETAILED TOUR ITINERARY (4-COLUMN RESPONSIVE CARD GRID)
+   All Itinerary Days Displayed Simultaneously • Forest Green, Ivory & Gold
    ========================================================================== */
 .pilgrimage-slider-section {
-  padding: 55px 0 65px;
+  padding: 58px 0 74px;
   background: #FAF6F0;
+}
+
+.pilgrimage-slider-section .luxury-container {
+  max-width: 1360px !important;
 }
 
 .itinerary-section-header {
   text-align: center;
-  margin-bottom: 26px;
+  margin-bottom: 36px;
 }
 
 .itinerary-section-header .section-badge {
   display: inline-block;
   background: #FAF6F0;
-  border: 1px solid #D4AF37;
-  color: #C5A059;
+  border: 1.5px solid #D4AF37;
+  color: #9F7822;
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 12px;
-  padding: 4px 14px;
-  border-radius: 20px;
+  font-size: 14px;
+  padding: 6px 18px;
+  border-radius: 24px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 
 .itinerary-section-header h2 {
   font-family: var(--font-serif);
-  font-size: 26px;
+  font-size: 32px;
   color: #0A2E20;
-  margin: 6px 0 8px;
+  margin: 6px 0 12px;
   font-weight: 700;
+  line-height: 1.28;
 }
 
 .itinerary-section-header p {
-  font-size: 14.5px;
+  font-size: 17px;
   color: #1E382B;
-  margin: 0;
-  line-height: 1.5;
+  max-width: 720px;
+  margin: 0 auto;
+  line-height: 1.62;
 }
 
-/* Centered Presentation Stage */
-/* ==========================================================================
-   STACKED LAYERED BOXES / CARDS ITINERARY DECK
-   Physical overlapping layers with subtle offset and click-to-peel reveal
-   ========================================================================== */
-
-/* ==========================================================================
-   STACKED LAYERED BOXES / CARDS ITINERARY DECK (TIGHT STACK, NO GAPS)
-   Deck of cards: flush side alignment, 2-3px edge reveal, no floating gaps
-   ========================================================================== */
-
-/* ==========================================================================
-   STACKED LAYERED BOXES / CARDS ITINERARY DECK (TIGHT PHYSICAL DECK)
-   Tightly attached deck: flush side alignment, 3px edges, zero text bleed
-   ========================================================================== */
-
-.itinerary-slide-stage {
-  max-width: 480px;
-  margin: 0 auto 30px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  position: relative;
+/* 4-Column Desktop / 2-Column Tablet / 1-Column Mobile Card Grid */
+.itinerary-days-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+  margin-bottom: 44px;
 }
 
-/* Progress Tracker Bar */
-.itinerary-slide-tracker {
-  width: 100%;
-  max-width: 460px;
+.itinerary-day-grid-card {
   background: #FFFFFF;
-  border: 1px solid #D1DFD8;
-  border-radius: 12px;
-  padding: 10px 16px;
-  margin-bottom: 14px;
-  box-shadow: 0 2px 8px rgba(6, 31, 22, 0.03);
-  box-sizing: border-box;
-}
-
-.tracker-top-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
-}
-
-.tracker-counter-badge {
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #0A2E20;
-  background: #FAF6F0;
-  border: 1px solid #D4AF37;
-  padding: 3px 12px;
-  border-radius: 20px;
-  display: inline-block;
-}
-
-.tracker-counter-badge span {
-  color: #C5A059;
-  font-weight: 800;
-}
-
-.tracker-hint-text {
-  font-size: 12px;
-  color: #4E6B5E;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.tracker-progress-bar {
-  width: 100%;
-  height: 6px;
-  background: #EBE4D8;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.tracker-progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #D4AF37 0%, #C5A059 50%, #25D366 100%);
-  border-radius: 10px;
-  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Tight Stack Viewport */
-.itinerary-square-viewport {
-  width: 100%;
-  max-width: 460px;
-  aspect-ratio: 1 / 1;
-  min-height: 440px;
-  position: relative;
-  margin: 0 auto 10px;
-  box-sizing: border-box;
-}
-
-/* Base Card Style: Identical width and flush side edges */
-.itinerary-slide-card {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: 1 / 1;
+  border: 1.5px solid rgba(197, 160, 89, 0.45);
   border-radius: 16px;
-  padding: 24px 26px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(6, 31, 22, 0.06);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   box-sizing: border-box;
-  display: none; /* By default hidden until given a stacked layer state */
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
-  user-select: none;
-  outline: none;
-  transition: transform 0.34s cubic-bezier(0.2, 0.9, 0.3, 1),
-              opacity 0.26s ease,
-              box-shadow 0.26s ease,
-              background-color 0.26s ease,
-              border-color 0.26s ease;
-  will-change: transform, opacity;
+  transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1),
+              box-shadow 0.28s ease,
+              border-color 0.28s ease;
 }
 
-/* HIDE all child contents (text, badges, tags) on back layers so text NEVER bleeds through */
-.itinerary-slide-card:not(.is-front) > * {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
+.itinerary-day-grid-card:hover {
+  transform: translateY(-5px);
+  border-color: #D4AF37;
+  box-shadow: 0 14px 32px rgba(6, 31, 22, 0.12);
 }
 
-/* 1. FRONT CARD (Active Top Layer) */
-.itinerary-slide-card.is-front {
-  display: flex !important;
-  transform: translateY(0px);
-  opacity: 1 !important;
-  z-index: 40;
-  cursor: pointer;
-  background: #FFFFFF !important;
-  border: 1.5px solid #D4AF37 !important;
-  box-shadow: 0 4px 14px rgba(6, 31, 22, 0.08);
-  pointer-events: auto;
-}
-
-.itinerary-slide-card.is-front > * {
-  opacity: 1 !important;
-  visibility: visible !important;
-}
-
-.itinerary-slide-card.is-front:hover,
-.itinerary-slide-card.is-front:focus-visible {
-  transform: translateY(-2px);
-  border-color: #C5A059 !important;
-  box-shadow: 0 6px 18px rgba(6, 31, 22, 0.12), 0 0 0 1px rgba(212, 175, 55, 0.35);
-}
-
-/* 2. LAYER 1: Directly behind front card (tight 3px vertical offset, flush side edges) */
-.itinerary-slide-card.is-layer-1 {
-  display: block !important;
-  transform: translateY(3px);
-  opacity: 1 !important;
-  z-index: 30;
-  background: #FAF7F0 !important;
-  border: 1.5px solid #D6CCBD !important;
-  box-shadow: 0 2px 4px rgba(6, 31, 22, 0.04);
-  pointer-events: none;
-}
-
-/* 3. LAYER 2: Directly behind Layer 1 (tight 6px vertical offset, flush side edges) */
-.itinerary-slide-card.is-layer-2 {
-  display: block !important;
-  transform: translateY(6px);
-  opacity: 1 !important;
-  z-index: 20;
-  background: #F4ECE0 !important;
-  border: 1.5px solid #DFD1C2 !important;
-  box-shadow: 0 2px 4px rgba(6, 31, 22, 0.03);
-  pointer-events: none;
-}
-
-/* 4. LAYER 3: Directly behind Layer 2 (tight 9px vertical offset, flush side edges) */
-.itinerary-slide-card.is-layer-3 {
-  display: block !important;
-  transform: translateY(9px);
-  opacity: 1 !important;
-  z-index: 10;
-  background: #EFE6D7 !important;
-  border: 1.5px solid #E5D9CA !important;
-  box-shadow: 0 1px 3px rgba(6, 31, 22, 0.02);
-  pointer-events: none;
-}
-
-/* 5. DEEP / DISCARDED LAYERS: Hidden from render */
-.itinerary-slide-card.is-layer-deep,
-.itinerary-slide-card.is-discarded {
-  display: none !important;
-  pointer-events: none;
-}
-
-/* Smooth peeling transition when front card is clicked */
-.itinerary-slide-card.anim-peel-off {
-  display: flex !important;
-  transform: translateY(-44px) scale(0.97) !important;
-  opacity: 0 !important;
-  z-index: 50 !important;
-  transition: transform 0.34s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.26s ease !important;
-}
-
-/* Drop-on transition when navigating back to previous day */
-.itinerary-slide-card.anim-return-on {
-  animation: cardDropOn 0.30s cubic-bezier(0.18, 0.9, 0.3, 1) forwards;
-}
-
-@keyframes cardDropOn {
-  0% {
-    transform: translateY(-38px);
-    opacity: 0;
-  }
-  100% {
-    transform: translateY(0px);
-    opacity: 1;
-  }
-}
-
-/* Inside the Card: Header */
-.slide-card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #FAF6F0;
-  margin-bottom: 8px;
-}
-
-.slide-day-badge {
-  background: #FAF6F0;
-  border: 1px solid #D4AF37;
-  color: #C5A059;
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: 13px;
-  padding: 3px 12px;
-  border-radius: 20px;
-}
-
-.slide-click-hint {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #4E6B5E;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.slide-pulse-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #25D366;
-  box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
-  animation: pulseGreen 2s infinite;
-}
-
-@keyframes pulseGreen {
-  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
-  70% { box-shadow: 0 0 0 6px rgba(37, 211, 102, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
-}
-
-/* Inside the Card: Body */
-.slide-card-body {
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  overflow: hidden;
-  padding: 6px 0;
-}
-
-.slide-card-title {
-  font-family: var(--font-serif);
-  font-size: 18.5px;
-  color: #0A2E20;
-  line-height: 1.35;
-  margin: 0 0 10px;
-  font-weight: 700;
-}
-
-.slide-card-desc {
-  font-size: 14px;
-  color: #1E382B;
-  line-height: 1.6;
-  margin: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 6;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* Inside the Card: Footer */
-.slide-card-bottom {
-  padding-top: 10px;
-  border-top: 1px solid #FAF6F0;
-  margin-top: 8px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.slide-card-tags {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.slide-tag {
-  background: #FAF6F0;
-  border: 1px solid #EBE4D8;
-  color: #4E6B5E;
-  font-size: 11px;
-  padding: 2px 7px;
-  border-radius: 6px;
-}
-
-.slide-card-prompt {
-  font-size: 11.5px;
-  color: #C5A059;
-  font-weight: 600;
-  margin-left: auto;
-}
-
-/* Sleek Minimal Deck Controls Below Stack */
-.itinerary-slide-controls,
-.itinerary-slide-nav {
+/* Card Top Image */
+.itinerary-card-media {
+  position: relative;
   width: 100%;
-  max-width: 460px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 8px;
-  gap: 12px;
+  height: 190px;
+  overflow: hidden;
+  background: #EFE6D5;
+  flex-shrink: 0;
 }
 
-.btn-slide-nav,
-.slide-nav-btn {
+.itinerary-card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 31, 22, 0.22) 0%, rgba(6, 31, 22, 0) 45%, rgba(6, 31, 22, 0.18) 100%);
+  pointer-events: none;
+}
+
+.itinerary-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.42s ease;
+}
+
+.itinerary-day-grid-card:hover .itinerary-card-media img {
+  transform: scale(1.05);
+}
+
+/* Day Number Pill on Image */
+.itinerary-day-badge-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 16px;
-  border-radius: 25px;
-  font-family: var(--font-sans);
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  border: 1px solid #D4AF37;
-  background: #FFFFFF;
-  color: #0A2E20;
-}
-
-.btn-slide-nav:hover:not(:disabled),
-.slide-nav-btn:hover:not(:disabled) {
-  background: #FAF6F0;
-  border-color: #C5A059;
-  transform: translateY(-1px);
-}
-
-.btn-slide-nav:disabled,
-.slide-nav-btn:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-  border-color: #D1DFD8;
-}
-
-.btn-slide-nav.primary,
-.slide-nav-btn.primary,
-.slide-nav-btn.next-btn {
-  background: linear-gradient(135deg, #D4AF37 0%, #C5A059 100%);
-  color: #0A2E20;
-  border-color: transparent;
-  font-weight: 700;
-}
-
-.btn-slide-nav.primary:hover:not(:disabled),
-.slide-nav-btn.primary:hover:not(:disabled),
-.slide-nav-btn.next-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg, #DFBE4B 0%, #CFAB65 100%);
-  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
-}
-
-.slide-nav-status {
+  background: rgba(10, 46, 32, 0.94);
+  color: #F4E4B0;
+  border: 1.5px solid #D4AF37;
+  border-radius: 50px;
+  padding: 5px 14px;
   font-family: var(--font-serif);
-  font-size: 12.5px;
-  color: #4E6B5E;
-  font-weight: 600;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.26);
 }
 
-@media (max-width: 500px) {
-  .itinerary-square-viewport {
-    min-height: 400px;
-    margin-bottom: 8px;
-  }
-  .itinerary-slide-card {
-    padding: 18px 20px;
-  }
-  .slide-card-title {
-    font-size: 17px;
-  }
-  .slide-card-desc {
-    font-size: 13.5px;
-  }
+/* Card Content Body */
+.itinerary-card-body {
+  padding: 20px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
 }
 
-/* Supporting Cards Outside the Slider (Below) */
+.itinerary-card-eyebrow {
+  font-size: 14px;
+  font-weight: 700;
+  color: #9F7822;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+.itinerary-card-title {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 700;
+  color: #0A2E20;
+  line-height: 1.32;
+  margin: 0 0 12px;
+}
+
+.itinerary-card-desc {
+  font-size: 15.5px;
+  color: #1E382B;
+  line-height: 1.62;
+  margin: 0 0 16px;
+  flex-grow: 1;
+}
+
+/* Structured Details Footer inside Each Day Card */
+.itinerary-card-details {
+  border-top: 1px dashed rgba(197, 160, 89, 0.55);
+  padding-top: 14px;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.itinerary-detail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #1E382B;
+}
+
+.itinerary-detail-icon {
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  margin-top: 3px;
+  color: #C5A059;
+  fill: currentColor;
+}
+
+.itinerary-detail-text {
+  display: block;
+}
+
+.itinerary-detail-label {
+  font-weight: 700;
+  color: #0A2E20;
+  margin-right: 4px;
+}
+
+.itinerary-detail-value {
+  color: #1E382B;
+}
+
+/* Supporting Cards Outside the Grid (Below) */
 .itinerary-outside-cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 22px;
+  gap: 24px;
   align-items: stretch;
-  margin-top: 20px;
+  margin-top: 28px;
 }
 
 .itinerary-outside-card {
   background: #FFFFFF;
   border: 1.5px solid #D1DFD8;
   border-radius: 14px;
-  padding: 22px 20px;
+  padding: 26px 24px;
   box-shadow: 0 4px 14px rgba(6, 31, 22, 0.04);
   display: flex;
   flex-direction: column;
@@ -6328,31 +6136,41 @@ html.dodla-lang-te .hero-cinematic-stats-row,
   border: 1.5px solid #D4AF37;
 }
 
+.itinerary-outside-card.booking-card > div:last-child > div:last-child {
+  font-size: 14.5px !important;
+  line-height: 1.5 !important;
+}
+
 .itinerary-outside-card .card-top-badge {
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   text-transform: uppercase;
-  color: #C5A059;
-  letter-spacing: 0.1em;
+  color: #9F7822;
+  letter-spacing: 0.08em;
   display: inline-block;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .itinerary-outside-card .card-heading {
   font-family: var(--font-serif);
-  font-size: 18px;
+  font-size: 21px;
   color: #0A2E20;
-  margin: 0 0 12px;
-  font-weight: 600;
-  border-bottom: 1px solid #FAF6F0;
-  padding-bottom: 8px;
+  margin: 0 0 14px;
+  font-weight: 700;
+  border-bottom: 1.5px solid #FAF6F0;
+  padding-bottom: 10px;
 }
 
 .itinerary-outside-card .card-desc {
-  font-size: 13px;
+  font-size: 16px;
   color: #1E382B;
-  line-height: 1.55;
-  margin-bottom: 16px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.itinerary-outside-card .btn-gold-pill {
+  font-size: 15.5px;
+  padding: 12px 20px;
 }
 
 .itinerary-outside-card ul {
@@ -6364,38 +6182,69 @@ html.dodla-lang-te .hero-cinematic-stats-row,
 .itinerary-outside-card li {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  margin-bottom: 8px;
-  font-size: 13px;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 16px;
   color: #0A2E20;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 .itinerary-outside-card li:last-child {
   margin-bottom: 0;
 }
 
-/* Mobile Responsiveness */
-@media (max-width: 600px) {
-  .itinerary-square-viewport {
-    max-width: 100%;
-    aspect-ratio: auto;
-    min-height: 380px;
+/* Telugu Typography Refinements Inside Grid */
+html.dodla-lang-te .itinerary-card-title,
+.dodla-lang-te .itinerary-card-title {
+  font-size: 20px;
+  line-height: 1.42;
+}
+
+html.dodla-lang-te .itinerary-card-desc,
+.dodla-lang-te .itinerary-card-desc {
+  font-size: 15.5px;
+  line-height: 1.72;
+}
+
+/* Tablet Layout: Exactly 2 Columns */
+@media (max-width: 1100px) {
+  .itinerary-days-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
   }
-  .itinerary-slide-card {
-    aspect-ratio: auto;
-    min-height: 380px;
-    padding: 20px 20px;
+  .itinerary-card-media {
+    height: 200px;
   }
-  .slide-card-title {
-    font-size: 17.5px;
+}
+
+/* Mobile Layout: 1 Column */
+@media (max-width: 640px) {
+  .pilgrimage-slider-section {
+    padding: 44px 0 56px;
   }
-  .slide-card-desc {
-    font-size: 13px;
-    -webkit-line-clamp: 6;
+  .itinerary-section-header h2 {
+    font-size: 28px;
   }
-  .itinerary-slide-nav {
-    flex-wrap: wrap;
-    justify-content: center;
+  .itinerary-section-header p {
+    font-size: 16px;
+  }
+  .itinerary-days-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .itinerary-card-media {
+    height: 200px;
+  }
+  .itinerary-card-body {
+    padding: 18px 18px 20px;
+  }
+  .itinerary-card-title {
+    font-size: 20px;
+  }
+  .itinerary-card-desc {
+    font-size: 15.5px;
+  }
+  .itinerary-detail-row {
+    font-size: 14.5px;
   }
 }
