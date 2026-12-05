@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/dodla-reference-redesign.css?v=9">
-  <link rel="stylesheet" href="css/upcoming-tours.css?v=5">
+  <link rel="stylesheet" href="css/dodla-reference-redesign.css?v=10">
+  <link rel="stylesheet" href="css/upcoming-tours.css?v=6">
   <script>
     (function(){
       var l = localStorage.getItem('dodla_lang') || 'en';
@@ -602,41 +602,10 @@
 
   <!-- VANILLA JAVASCRIPT LOGIC -->
   <script>
-    // Mobile navigation toggle & interactive handling
-    (function() {
-      const mobileToggle = document.getElementById('mobileToggle');
-      const navMenu = document.getElementById('navMenu');
-      if (mobileToggle && navMenu) {
-        mobileToggle.addEventListener('click', function(e) {
-          e.stopPropagation();
-          const isOpen = navMenu.classList.toggle('mobile-open');
-          mobileToggle.classList.toggle('active', isOpen);
-          mobileToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        });
-
-        // Close mobile menu when clicking outside
-        document.addEventListener('click', function(e) {
-          if (!navMenu.contains(e.target) && !mobileToggle.contains(e.target)) {
-            navMenu.classList.remove('mobile-open');
-            mobileToggle.classList.remove('active');
-            mobileToggle.setAttribute('aria-expanded', 'false');
-          }
-        });
-
-        // Close mobile menu when tapping a link
-        const links = navMenu.querySelectorAll('a:not(.has-dropdown > a)');
-        links.forEach(function(lnk) {
-          lnk.addEventListener('click', function() {
-            navMenu.classList.remove('mobile-open');
-            mobileToggle.classList.remove('active');
-            mobileToggle.setAttribute('aria-expanded', 'false');
-          });
-        });
-      }
-    })();
-  </script>
+</script>
+  <script src="js/mobile-nav.js?v=1"></script>
   <script src="js/dodla-i18n.js?v=5"></script>
-  <script src="js/upcoming-tours.js?v=4"></script>
+  <script src="js/upcoming-tours.js?v=5"></script>
   <!-- Floating Back to Top Button -->
   <button class="back-to-top-btn" id="backToTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>

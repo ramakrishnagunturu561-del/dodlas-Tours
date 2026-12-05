@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/dodla-reference-redesign.css?v=9">
-  <link rel="stylesheet" href="css/upcoming-tours.css?v=5">
+  <link rel="stylesheet" href="css/dodla-reference-redesign.css?v=10">
+  <link rel="stylesheet" href="css/upcoming-tours.css?v=6">
   <script>
     (function(){
       var l = localStorage.getItem('dodla_lang') || 'en';
@@ -508,94 +508,12 @@
 
   <!-- VANILLA JAVASCRIPT LOGIC -->
   <script>
-    // Mobile navigation toggle & interactive handling
-    (function() {
-      const mobileToggle = document.getElementById('mobileToggle');
-      const navMenu = document.getElementById('navMenu');
-      if (mobileToggle && navMenu) {
-        mobileToggle.addEventListener('click', function(e) {
-          e.stopPropagation();
-          const isOpen = navMenu.classList.toggle('mobile-open');
-          mobileToggle.classList.toggle('active', isOpen);
-          mobileToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        });
-
-        // Close mobile menu when clicking outside
-        document.addEventListener('click', function(e) {
-          if (!navMenu.contains(e.target) && !mobileToggle.contains(e.target)) {
-            navMenu.classList.remove('mobile-open');
-            mobileToggle.classList.remove('active');
-            mobileToggle.setAttribute('aria-expanded', 'false');
-          }
-        });
-
-        // Close mobile menu when tapping a link
-        const links = navMenu.querySelectorAll('a:not(.has-dropdown > a)');
-        links.forEach(function(lnk) {
-          lnk.addEventListener('click', function() {
-            navMenu.classList.remove('mobile-open');
-            mobileToggle.classList.remove('active');
-            mobileToggle.setAttribute('aria-expanded', 'false');
-          });
-        });
-      }
-
-      // Handle Direct Office Contact Form -> WhatsApp
-      window.handleContactSubmit = function(e) {
-        if (e) e.preventDefault();
-        const name = document.getElementById('cName')?.value.trim() || '';
-        const mobile = document.getElementById('cMobile')?.value.trim() || '';
-        const email = document.getElementById('cEmail')?.value.trim() || '';
-        const tour = document.getElementById('cTour')?.value.trim() || '';
-        const travellers = document.getElementById('cTravellers')?.value.trim() || '';
-        const month = document.getElementById('cMonth')?.value.trim() || '';
-        const message = document.getElementById('cMessage')?.value.trim() || '';
-
-        let msg = "Namaste Dodla's Tours & Travels,\nI would like to contact your Vijayawada Head Office:";
-        if (name) msg += "\n*Name:* " + name;
-        if (mobile) msg += "\n*Mobile Number:* " + mobile;
-        if (email) msg += "\n*Email:* " + email;
-        if (tour) msg += "\n*Tour of Interest:* " + tour;
-        if (travellers) msg += "\n*Number of Travellers:* " + travellers;
-        if (month) msg += "\n*Expected Travel Month:* " + month;
-        if (message) msg += "\n*Special Requests / Message:* " + message;
-
-        const waUrl = "https://api.whatsapp.com/send?phone=919848124759&text=" + encodeURIComponent(msg);
-        window.open(waUrl, '_blank');
-      };
-
-      // Sync embedded map & Google Maps buttons with active language (en / te)
-      const OFFICE_MAP_QUERY = "Dodla%27s%20Tours%20%26%20Travels%2C%20Shop%20No%20%3A%20NB39%2C%20Kaleswarao%20Market%20Rd%2C%20opp.%20Vastarlatha%2C%201%20Town%2C%20Kaleswara%20Rao%20Market%2C%20Tarapet%2C%20Vijayawada%2C%20Andhra%20Pradesh%20520001";
-      function syncOfficeMapLanguage(lang) {
-        const mapLang = (lang === 'te') ? 'te' : 'en';
-        const iframe = document.getElementById('officeMapIframe');
-        if (iframe && iframe.getAttribute('data-current-lang') !== mapLang) {
-          const baseSrc = iframe.getAttribute('data-base-src') || ("https://maps.google.com/maps?q=" + OFFICE_MAP_QUERY + "&z=17&ie=UTF8&iwloc=&output=embed");
-          iframe.src = baseSrc + "&hl=" + mapLang;
-          iframe.setAttribute('data-current-lang', mapLang);
-        }
-        const mapsSearchHref = "https://www.google.com/maps/search/?api=1&query=" + OFFICE_MAP_QUERY + "&hl=" + mapLang;
-        const mapsDirHref = "https://www.google.com/maps/dir/?api=1&destination=" + OFFICE_MAP_QUERY + "&hl=" + mapLang;
-        const openBtn = document.getElementById('openGoogleMapsBtn');
-        const headLink = document.getElementById('headOfficeMapLink');
-        const dirBtn = document.getElementById('getDirectionsBtn');
-        if (openBtn) openBtn.href = mapsSearchHref;
-        if (headLink) headLink.href = mapsSearchHref;
-        if (dirBtn) dirBtn.href = mapsDirHref;
-      }
-
-      window.addEventListener('dodla_lang_change', function(e) {
-        syncOfficeMapLanguage(e && e.detail && e.detail.lang);
-      });
-
-      const initialLang = (function() {
-        try { return localStorage.getItem('dodla_lang') || 'en'; } catch (e) { return 'en'; }
-      })();
-      syncOfficeMapLanguage(initialLang);
+syncOfficeMapLanguage(initialLang);
     })();
   </script>
+  <script src="js/mobile-nav.js?v=1"></script>
   <script src="js/dodla-i18n.js?v=5"></script>
-  <script src="js/upcoming-tours.js?v=4"></script>
+  <script src="js/upcoming-tours.js?v=5"></script>
   <!-- Floating Back to Top Button -->
   <button class="back-to-top-btn" id="backToTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>

@@ -393,12 +393,6 @@
     return exactResults.concat(recurringResults);
   }
 
-  function isHomepage() {
-    var path = (window.location.pathname || '').toLowerCase();
-    var file = path.split('/').pop();
-    return file === '' || file === 'index.html' || file === 'index' || file === 'index.htm';
-  }
-
   function getSessionFlag(key) {
     try {
       return sessionStorage.getItem(key) === 'true';
@@ -411,38 +405,6 @@
     try {
       sessionStorage.setItem(key, 'true');
     } catch (e) {}
-  }
-
-  function clearSessionFlag(key) {
-    try {
-      sessionStorage.removeItem(key);
-    } catch (e) {}
-  }
-
-  function shouldResetDismissedOnHomeEntry() {
-    if (isReloadNavigation()) return true;
-    try {
-      var ref = document.referrer || '';
-      if (!ref) return true; // Direct open, bookmark, mobile tab launch, or shared link
-      var refUrl = new URL(ref, window.location.href);
-      if (refUrl.origin !== window.location.origin) return true; // Entered from external site
-      var refPath = (refUrl.pathname || '').toLowerCase();
-      if (refPath === '/' || /\/index(?:\.html?)?$/.test(refPath)) return true; // Root redirect or Home reopen
-    } catch (e) {}
-    return false;
-  }
-
-  function isReloadNavigation() {
-    try {
-      if (window.performance && typeof window.performance.getEntriesByType === 'function') {
-        var entries = window.performance.getEntriesByType('navigation');
-        if (entries && entries.length && entries[0].type === 'reload') return true;
-      }
-      if (window.performance && window.performance.navigation && window.performance.navigation.type === 1) {
-        return true;
-      }
-    } catch (e) {}
-    return false;
   }
 
   function buildWhatsAppHref(item, lang) {
@@ -478,7 +440,8 @@
       isModalOpen: false,
       isCardVisible: false,
       modalTimer: null,
-      cardTimer: null
+      cardTimer: null,
+      closeAnimTimer: null
     };
 
     var modal = document.createElement('div');
@@ -507,10 +470,10 @@
         : "Plan Your Next Divine Journey with Dodla's Tours & Travels";
       var depLabel = isTe ? 'బయలుదేరు తేదీ:' : 'Departure:';
       var schedLabel = isTe ? 'షెడ్యూల్:' : 'Schedule:';
-      var bookLabel = isTe ? 'ఇప్పుడే బుక్ చేయండి' : 'Book Now';
+      var bookLabel = isTe ? 'టూర్ చూడండి' : 'VIEW TOUR';
       var waLabel = isTe ? 'వాట్సాప్ విచారణ' : 'WhatsApp Enquiry';
       var closeLabel = isTe ? 'మూసివేయండి' : 'Close upcoming tours popup';
-      var cardCloseLabel = isTe ? 'ప్రకటనను మూసివేయండి' : 'Dismiss promotional card';
+      var cardOpenLabel = isTe ? 'రాబోయే యాత్రల పూర్తి వివరాలను తెరవండి' : 'Open upcoming tours popup';
       var prevLabel = isTe ? 'మునుపటి యాత్ర' : 'Previous tour';
       var nextLabel = isTe ? 'తదుపరి యాత్ర' : 'Next tour';
       var viewToursLabel = isTe ? 'యాత్రలు చూడండి' : 'View Tours';
@@ -594,6 +557,7 @@
               '</span>' +
             '</div>' +
             '<div class="dodla-ut-float-body">' +
+              '<span class="dodla-ut-float-mobile-badge' + recurringCls + '">' + escapeHtml(compactCountdown) + '</span>' +
               '<h4 class="dodla-ut-float-title">' + escapeHtml(tTitle) + '</h4>' +
               '<div class="dodla-ut-float-date">' +
                 '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C5A059" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>' +
@@ -648,8 +612,8 @@
             '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#F4D06F" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>' +
             '<span>' + escapeHtml(headingText) + '</span>' +
           '</div>' +
-          '<button type="button" class="dodla-ut-float-close" id="dodlaUtCardCloseBtn" aria-label="' + escapeHtml(cardCloseLabel) + '">' +
-            '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
+          '<button type="button" class="dodla-ut-float-expand" id="dodlaUtCardOpenBtn" aria-label="' + escapeHtml(cardOpenLabel) + '">' +
+            '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>' +
           '</button>' +
         '</div>' +
         '<div class="dodla-ut-float-media-wrap">' +
@@ -757,11 +721,14 @@
       floatCard.classList.add('dodla-ut-hidden');
     }
 
-    function dismissCard() {
-      hideCard();
-    }
-
     function openModal(fromCard) {
+      if (state.closeAnimTimer) {
+        clearTimeout(state.closeAnimTimer);
+        state.closeAnimTimer = null;
+      }
+      modal.classList.remove('dodla-ut-closing-to-left');
+      modal.classList.toggle('dodla-ut-from-left', !!fromCard);
+
       if (fromCard && state.upcoming.length > 1) {
         state.modalIndex = state.cardIndex;
         updateModalSlidePosition();
@@ -774,12 +741,25 @@
     }
 
     function closeModal() {
+      if (!state.isModalOpen) return;
       state.isModalOpen = false;
       stopModalAutoSlide();
       setSessionFlag(POPUP_DISMISSED_KEY);
-      modal.classList.add('dodla-ut-hidden');
       document.body.classList.remove('dodla-ut-modal-open');
+      modal.classList.remove('dodla-ut-from-left');
+      modal.classList.add('dodla-ut-closing-to-left');
       showCard();
+
+      if (state.closeAnimTimer) {
+        clearTimeout(state.closeAnimTimer);
+      }
+      state.closeAnimTimer = setTimeout(function () {
+        state.closeAnimTimer = null;
+        if (!state.isModalOpen) {
+          modal.classList.add('dodla-ut-hidden');
+          modal.classList.remove('dodla-ut-closing-to-left');
+        }
+      }, 320);
     }
 
     function bindEvents() {
@@ -787,7 +767,6 @@
       var prevBtn = document.getElementById('dodlaUtPrevBtn');
       var nextBtn = document.getElementById('dodlaUtNextBtn');
       var carousel = document.getElementById('dodlaUtCarousel');
-      var cardCloseBtn = document.getElementById('dodlaUtCardCloseBtn');
       var cardPrevBtn = document.getElementById('dodlaUtCardPrevBtn');
       var cardNextBtn = document.getElementById('dodlaUtCardNextBtn');
 
@@ -795,13 +774,6 @@
         closeBtn.addEventListener('click', function (e) {
           e.stopPropagation();
           closeModal();
-        });
-      }
-
-      if (cardCloseBtn) {
-        cardCloseBtn.addEventListener('click', function (e) {
-          e.stopPropagation();
-          dismissCard();
         });
       }
 
@@ -883,7 +855,6 @@
 
     floatCard.addEventListener('click', function (e) {
       if (e.target && e.target.closest && (
-        e.target.closest('#dodlaUtCardCloseBtn') ||
         e.target.closest('#dodlaUtCardPrevBtn') ||
         e.target.closest('#dodlaUtCardNextBtn') ||
         e.target.closest('.dodla-ut-float-dot')
@@ -907,11 +878,7 @@
 
     renderAll();
 
-    if (isHomepage() && shouldResetDismissedOnHomeEntry()) {
-      clearSessionFlag(POPUP_DISMISSED_KEY);
-    }
-
-    if (isHomepage() && !getSessionFlag(POPUP_DISMISSED_KEY)) {
+    if (!getSessionFlag(POPUP_DISMISSED_KEY)) {
       openModal(false);
     } else {
       showCard();

@@ -24,14 +24,36 @@ body.dodla-ut-modal-open {
   }
 }
 
+@keyframes dodlaUtDialogFromLeft {
+  0% {
+    opacity: 0.25;
+    transform: translate(-26vw, 24vh) scale(0.45);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes dodlaUtFlyToLeft {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-38vw, 32vh) scale(0.2);
+  }
+}
+
 @keyframes dodlaUtCardInLeft {
   from {
-    opacity: 0.85;
-    transform: translateY(16px);
+    opacity: 0;
+    transform: translateX(-115%) scale(0.88);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0) scale(1);
   }
 }
 
@@ -51,6 +73,23 @@ body.dodla-ut-modal-open {
   padding: 18px;
   overflow-y: auto;
   box-sizing: border-box;
+  transition: opacity 0.32s ease, background 0.32s ease;
+}
+
+.dodla-ut-modal.dodla-ut-from-left .dodla-ut-dialog {
+  animation: dodlaUtDialogFromLeft 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.dodla-ut-modal.dodla-ut-closing-to-left {
+  opacity: 0;
+  background: rgba(6, 31, 22, 0);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  pointer-events: none;
+}
+
+.dodla-ut-modal.dodla-ut-closing-to-left .dodla-ut-dialog {
+  animation: dodlaUtFlyToLeft 0.32s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 .dodla-ut-dialog {
@@ -457,7 +496,8 @@ body.dodla-ut-modal-open {
   line-height: 1.2;
 }
 
-.dodla-ut-float-close {
+.dodla-ut-float-close,
+.dodla-ut-float-expand {
   width: 24px;
   height: 24px;
   border-radius: 50%;
@@ -473,7 +513,8 @@ body.dodla-ut-modal-open {
   transition: background 0.2s ease, color 0.2s ease;
 }
 
-.dodla-ut-float-close:hover {
+.dodla-ut-float-close:hover,
+.dodla-ut-float-expand:hover {
   background: #D4AF37;
   color: #061F16;
 }
@@ -597,6 +638,10 @@ body.dodla-ut-modal-open {
 
 .dodla-ut-float-body {
   padding: 10px 12px 10px;
+}
+
+.dodla-ut-float-mobile-badge {
+  display: none;
 }
 
 .dodla-ut-float-title {
@@ -814,54 +859,131 @@ body.dodla-ut-modal-open {
     top: 85px;
   }
 
-  /* On mobile (<= 640px): ultra-compact sleek bottom-left launcher pill
-     so page text/cards/menu stay unobstructed and WA/Back-to-Top have clean right margin */
-  @keyframes dodlaUtCardInMobile {
-    from {
-      opacity: 0.85;
-      transform: translateY(10px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
+  /* On mobile (<= 640px): compact horizontal left floating ad card displaying
+     actual tour image, name, departure date and countdown while keeping
+     WhatsApp & Back-to-Top clear on the right and drawer cleanly above */
   .dodla-ut-float-card {
     top: auto;
-    bottom: 14px;
-    left: 10px;
+    bottom: 12px;
+    left: 8px;
     right: auto;
-    width: auto;
-    max-width: calc(100vw - 72px);
-    border-radius: 50px;
+    width: calc(100vw - 74px);
+    max-width: 274px;
+    border-radius: 12px;
     border-width: 1.5px;
-    box-shadow: 0 8px 22px rgba(6, 31, 22, 0.3);
+    box-shadow: 0 10px 26px rgba(6, 31, 22, 0.34);
     transform: none;
-    animation: dodlaUtCardInMobile 0.25s ease forwards;
+    animation: dodlaUtCardInLeft 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
   .dodla-ut-float-top {
-    padding: 7px 10px 7px 14px;
-    border-bottom: 0;
-    border-radius: 50px;
-    gap: 8px;
+    padding: 5px 8px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.6);
+    border-radius: 0;
+    gap: 6px;
   }
   .dodla-ut-float-kicker {
-    font-size: 11px;
+    font-size: 9.5px;
     letter-spacing: 0.04em;
     white-space: nowrap;
   }
-  .dodla-ut-float-kicker::after {
-    content: " →";
-    color: #FFFFFF;
-    font-weight: 800;
-  }
+  .dodla-ut-float-expand,
   .dodla-ut-float-close {
+    width: 18px;
+    height: 18px;
+  }
+  .dodla-ut-float-counter {
+    display: none;
+  }
+  .dodla-ut-float-slide {
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    box-sizing: border-box;
+  }
+  .dodla-ut-float-img-wrap {
+    width: 60px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 8px;
+  }
+  .dodla-ut-float-img-wrap .dodla-ut-float-badge {
+    display: none;
+  }
+  .dodla-ut-float-arrow {
     width: 20px;
     height: 20px;
+    top: 4px;
+    opacity: 0.92;
   }
-  .dodla-ut-float-media-wrap,
+  .dodla-ut-float-arrow.prev {
+    left: 4px;
+    display: none;
+  }
+  .dodla-ut-float-arrow.next {
+    right: 4px;
+    display: none;
+  }
+  .dodla-ut-float-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0;
+  }
+  .dodla-ut-float-mobile-badge {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 1px 6px;
+    margin-bottom: 2px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #B71C1C 0%, #D32F2F 100%);
+    color: #FFFFFF;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1.3;
+    vertical-align: top;
+  }
+  .dodla-ut-float-mobile-badge.recurring {
+    background: linear-gradient(135deg, #061F16 0%, #114430 100%);
+    border: 1px solid #D4AF37;
+    color: #F4D06F;
+  }
+  .dodla-ut-float-title {
+    font-size: 11px;
+    line-height: 1.22;
+    margin: 0 0 2px;
+    min-height: 0;
+    -webkit-line-clamp: 1;
+  }
+  .dodla-ut-float-date {
+    font-size: 9.5px;
+    margin-bottom: 0;
+    gap: 4px;
+  }
+  .dodla-ut-float-date svg {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+  }
+  .dodla-ut-float-btn {
+    display: none;
+  }
   .dodla-ut-float-footer {
-    display: none !important;
+    padding: 2px 8px 5px;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+  }
+  .dodla-ut-float-dot {
+    width: 5px;
+    height: 5px;
+  }
+  .dodla-ut-float-dot.active {
+    width: 11px;
+  }
+  .dodla-ut-float-step {
+    font-size: 9px;
   }
 }
 
@@ -886,14 +1008,16 @@ body.dodla-ut-modal-open {
     gap: 6px;
   }
   .dodla-ut-float-card {
-    bottom: 14px;
-    left: 8px;
-    max-width: calc(100vw - 68px);
+    bottom: 12px;
+    left: 6px;
+    width: calc(100vw - 70px);
+    max-width: 262px;
   }
-  .dodla-ut-float-top {
-    padding: 6px 9px 6px 12px;
+  .dodla-ut-float-img-wrap {
+    width: 54px;
+    height: 48px;
   }
-  .dodla-ut-float-kicker {
+  .dodla-ut-float-title {
     font-size: 10.5px;
   }
 }
