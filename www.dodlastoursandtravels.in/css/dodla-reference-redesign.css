@@ -4806,6 +4806,7 @@ h4.reservation-room_name,
 
 /* Gold CTA Button in Nav (Bold & Consistent in English & Telugu) */
 .luxury-nav-cta .btn-gold-pill {
+  font-family: var(--font-sans) !important;
   background: linear-gradient(135deg, #D4AF37 0%, #C5A059 100%) !important;
   color: #061F16 !important;
   font-weight: 800 !important;
