@@ -396,7 +396,7 @@
   function isHomepage() {
     var path = (window.location.pathname || '').toLowerCase();
     var file = path.split('/').pop();
-    return file === '' || file === 'index.html';
+    return file === '' || file === 'index.html' || file === 'index' || file === 'index.htm';
   }
 
   function getSessionFlag(key) {
@@ -417,6 +417,19 @@
     try {
       sessionStorage.removeItem(key);
     } catch (e) {}
+  }
+
+  function shouldResetDismissedOnHomeEntry() {
+    if (isReloadNavigation()) return true;
+    try {
+      var ref = document.referrer || '';
+      if (!ref) return true; // Direct open, bookmark, mobile tab launch, or shared link
+      var refUrl = new URL(ref, window.location.href);
+      if (refUrl.origin !== window.location.origin) return true; // Entered from external site
+      var refPath = (refUrl.pathname || '').toLowerCase();
+      if (refPath === '/' || /\/index(?:\.html?)?$/.test(refPath)) return true; // Root redirect or Home reopen
+    } catch (e) {}
+    return false;
   }
 
   function isReloadNavigation() {
@@ -894,7 +907,7 @@
 
     renderAll();
 
-    if (isHomepage() && isReloadNavigation()) {
+    if (isHomepage() && shouldResetDismissedOnHomeEntry()) {
       clearSessionFlag(POPUP_DISMISSED_KEY);
     }
 

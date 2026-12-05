@@ -49,6 +49,7 @@ body.dodla-ut-modal-open {
   align-items: center;
   justify-content: center;
   padding: 18px;
+  overflow-y: auto;
   box-sizing: border-box;
 }
 
