@@ -2379,20 +2379,8 @@ table {
   }
 }
 
-/* Ultra-Narrow Screens (380px / 320px / 311px) */
+/* Ultra-Narrow Screens (380px / 320px) - keep brand, switcher, CTA & hamburger cleanly visible */
 @media (max-width: 380px) {
-  .original-brand-logo,
-  .luxury-navbar .original-brand-logo,
-  .luxury-brand img {
-    height: 42px !important;
-    max-height: 44px !important;
-    max-width: 160px !important;
-  }
-
-  .luxury-nav-cta {
-    display: none !important;
-  }
-
   .hero-cinematic-stats-row {
     grid-template-columns: 1fr !important;
     gap: 10px !important;
@@ -6300,5 +6288,524 @@ html.dodla-lang-te .itinerary-card-desc,
   }
   .itinerary-detail-row {
     font-size: 14.5px;
+  }
+}
+
+/* ==========================================================================
+   GLOBAL MOBILE & TABLET RESPONSIVENESS OVERRIDES (320px - 991px)
+   Preserves desktop layout completely while guaranteeing zero overflow
+   ========================================================================== */
+@media (max-width: 1350px) {
+  .luxury-navbar-wrap {
+    z-index: 10020 !important;
+  }
+  .luxury-nav-menu.mobile-open,
+  .luxury-nav-menu.active {
+    display: flex !important;
+  }
+  .luxury-nav-menu {
+    box-sizing: border-box !important;
+    max-width: 100vw !important;
+  }
+  .luxury-nav-link,
+  .luxury-nav-item.active > .luxury-nav-link,
+  .luxury-nav-link.active {
+    white-space: normal !important;
+    word-break: break-word !important;
+  }
+}
+
+@media (max-width: 991px) {
+  html,
+  body {
+    max-width: 100% !important;
+    overflow-x: clip !important;
+  }
+
+  main,
+  section,
+  footer,
+  .luxury-hero,
+  .hero-cinematic-banner,
+  .inner-page-banner {
+    max-width: 100% !important;
+    overflow-x: clip !important;
+  }
+
+  .luxury-container,
+  .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Prevent grid/flex children from forcing horizontal expansion */
+  .luxury-container *,
+  .container *,
+  .row > * {
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  /* Stack inline multi-column content sections cleanly on tablets/mobile */
+  section div[style*="grid-template-columns: 1.15fr 0.85fr"],
+  section div[style*="grid-template-columns: 1fr 1fr"],
+  section div[style*="grid-template-columns:1fr 1fr"],
+  section div[style*="grid-template-columns: repeat(3, 1fr)"] {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+
+  section div[style*="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))"],
+  section div[style*="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))"] {
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)) !important;
+  }
+
+  /* About Us slideshow & card width guard */
+  .about-slideshow-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 300px !important;
+  }
+
+  /* Legacy fixed 370px destination cards & narrow textareas */
+  .box-img img[style*="370px"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 260px !important;
+    object-fit: cover !important;
+  }
+
+  textarea[style*="width:220px"],
+  input[style*="width:220px"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Footer grids on tablet */
+  footer div[style*="grid-template-columns"],
+  .luxury-footer div[style*="grid-template-columns"],
+  .luxury-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 28px !important;
+  }
+
+  /* Long English/Telugu headings never push container right */
+  h1, h2, h3, h4,
+  .section-heading-primary,
+  .hero-cinematic-heading,
+  .inner-banner-title,
+  .journey-banner-heading,
+  .reservation-room_name,
+  .reservation-room_name a,
+  .sky-h4 {
+    overflow-wrap: break-word !important;
+    word-wrap: break-word !important;
+  }
+
+  .reservation-room_name,
+  .reservation-room_name a,
+  .sky-h4 {
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Hide verbose location bar & duplicate topbar CTA switcher on <= 768px */
+  .luxury-topbar {
+    padding: 6px 0 !important;
+  }
+
+  .luxury-topbar-inner {
+    justify-content: center !important;
+    gap: 6px !important;
+  }
+
+  .luxury-topbar-left {
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 4px 12px !important;
+    width: 100% !important;
+  }
+
+  .luxury-topbar-item {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    white-space: normal !important;
+    text-align: center !important;
+  }
+
+  .luxury-topbar-item:first-child,
+  .luxury-topbar .luxury-topbar-right {
+    display: none !important;
+  }
+
+  /* Compact inner page banners */
+  .inner-page-banner {
+    padding: 36px 0 28px !important;
+  }
+
+  .inner-banner-title {
+    font-size: clamp(20px, 5.5vw, 28px) !important;
+    line-height: 1.3 !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+
+  .inner-banner-desc {
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+  }
+
+  /* Footer stacks cleanly to 1 column <= 768px */
+  footer div[style*="grid-template-columns"],
+  .luxury-footer div[style*="grid-template-columns"],
+  .luxury-footer-grid,
+  .footer-top-grid,
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+
+  .luxury-footer-bottom > div,
+  .footer-bottom-bar {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 10px !important;
+  }
+
+  .luxury-footer-bottom > div > div {
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .luxury-container,
+  .container {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  /* Section paddings scale nicely on mobile */
+  section[style*="padding: 70px 0"],
+  section[style*="padding: 60px 0"],
+  section[style*="padding: 60px 0 80px"] {
+    padding-top: 38px !important;
+    padding-bottom: 42px !important;
+  }
+
+  /* Inner card paddings inside about/legal/sitemap/enquiry */
+  section div[style*="padding: 40px"],
+  section div[style*="padding: 36px 40px"],
+  .enquiry-form-card,
+  .enquiry-sidebar-card,
+  .reservation-room_item {
+    padding: 20px 16px !important;
+    border-radius: 14px !important;
+  }
+
+  /* Mobile navbar stays single-row, readable, and keeps CTA + Language switcher accessible */
+  .luxury-navbar-wrap .luxury-container,
+  .luxury-topbar .luxury-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .luxury-navbar {
+    min-height: 62px !important;
+    padding: 6px 0 !important;
+    gap: 6px !important;
+    flex-wrap: nowrap !important;
+  }
+
+  .luxury-brand {
+    margin-right: auto !important;
+    min-width: 0 !important;
+    flex-shrink: 1 !important;
+  }
+
+  .luxury-navbar .original-brand-logo,
+  .luxury-brand .original-brand-logo,
+  .luxury-brand img {
+    height: 38px !important;
+    max-height: 40px !important;
+    max-width: 128px !important;
+    width: auto !important;
+  }
+
+  .luxury-nav-cta {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin-left: 0 !important;
+    flex-shrink: 0 !important;
+  }
+
+  .luxury-nav-cta .luxury-lang-switch {
+    display: inline-flex !important;
+    margin-right: 0 !important;
+    padding: 2px 4px !important;
+    gap: 2px !important;
+  }
+
+  .luxury-nav-cta .luxury-lang-switch .lang-btn {
+    padding: 4px 6px !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+  }
+
+  .luxury-nav-cta .btn-gold-pill {
+    padding: 7px 11px !important;
+    min-width: 0 !important;
+    height: 34px !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    gap: 4px !important;
+  }
+
+  .luxury-nav-cta .btn-gold-pill svg {
+    width: 12px !important;
+    height: 12px !important;
+  }
+
+  .mobile-nav-toggle {
+    width: 36px !important;
+    height: 36px !important;
+    padding: 7px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .mobile-nav-toggle span {
+    width: 18px !important;
+  }
+
+  /* Hamburger Drawer Link Styling */
+  .luxury-nav-menu {
+    padding: 12px 14px 18px !important;
+    max-height: calc(100vh - 70px) !important;
+  }
+
+  .luxury-nav-link,
+  .luxury-nav-item.active > .luxury-nav-link,
+  .luxury-nav-link.active {
+    font-size: 15.5px !important;
+    padding: 10px 8px !important;
+  }
+
+  /* Search floating card mobile margins */
+  .search-floating-card {
+    margin: 16px 0 28px !important;
+    padding: 16px 14px !important;
+    border-radius: 18px !important;
+    gap: 10px !important;
+  }
+
+  /* Founder tribute card (prevents ::after emoji scrollWidth > clientWidth) */
+  .founder-tribute-card {
+    padding: 14px !important;
+    gap: 12px !important;
+  }
+
+  .founder-tribute-card::after {
+    right: 4px !important;
+    bottom: 0 !important;
+    font-size: 40px !important;
+  }
+
+  .founder-portrait-img {
+    width: 60px !important;
+    height: 70px !important;
+  }
+
+  /* About page trust strip & slideshow height */
+  .about-slideshow-container {
+    height: 240px !important;
+  }
+
+  .about-slideshow-container .about-slide-caption {
+    left: 10px !important;
+    right: auto !important;
+    bottom: 10px !important;
+    max-width: calc(100% - 86px) !important;
+    padding: 6px 11px !important;
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+    white-space: normal !important;
+  }
+
+  .about-slideshow-container .slideshow-dots-wrap {
+    right: 10px !important;
+    bottom: 12px !important;
+    padding: 4px 8px !important;
+    gap: 5px !important;
+  }
+
+  /* Heritage stat boxes & auto-fit 200px overview grid */
+  section div[style*="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Stack Destination overlay height slightly lower on phones */
+  .destination-card {
+    height: 290px !important;
+  }
+
+  /* Floating WhatsApp + Back-to-Top strictly inside viewport without collision */
+  .whatsapp-floating,
+  .luxury-floating-wa {
+    bottom: 14px !important;
+    right: 12px !important;
+    width: 44px !important;
+    height: 44px !important;
+    z-index: 9998 !important;
+  }
+
+  .whatsapp-floating svg,
+  .luxury-floating-wa svg {
+    width: 22px !important;
+    height: 22px !important;
+  }
+
+  .back-to-top-btn {
+    bottom: 66px !important;
+    right: 13px !important;
+    width: 42px !important;
+    height: 42px !important;
+    z-index: 9999 !important;
+  }
+
+  .back-to-top-btn svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+}
+
+/* Compact Smartphones (320px - 420px): keep header, stats, and Telugu text 100% legible without overlap */
+@media (max-width: 420px) {
+  .luxury-container,
+  .container {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  .luxury-navbar-wrap .luxury-container,
+  .luxury-topbar .luxury-container {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+
+  .luxury-navbar {
+    min-height: 56px !important;
+    gap: 4px !important;
+  }
+
+  .luxury-navbar .original-brand-logo,
+  .luxury-brand .original-brand-logo,
+  .luxury-brand img {
+    height: 31px !important;
+    max-height: 32px !important;
+    max-width: 92px !important;
+  }
+
+  .luxury-nav-cta {
+    gap: 4px !important;
+  }
+
+  .luxury-nav-cta .luxury-lang-switch {
+    padding: 1px 3px !important;
+  }
+
+  .luxury-nav-cta .luxury-lang-switch .lang-btn {
+    padding: 3px 4px !important;
+    font-size: 10px !important;
+  }
+
+  .luxury-nav-cta .luxury-lang-switch .lang-sep {
+    font-size: 9px !important;
+  }
+
+  .luxury-nav-cta .btn-gold-pill {
+    padding: 5px 8px !important;
+    height: 30px !important;
+    font-size: 10.5px !important;
+  }
+
+  .luxury-nav-cta .btn-gold-pill svg {
+    display: none !important;
+  }
+
+  .mobile-nav-toggle {
+    width: 32px !important;
+    height: 32px !important;
+    padding: 6px 5px !important;
+  }
+
+  .mobile-nav-toggle span {
+    width: 16px !important;
+    height: 2px !important;
+  }
+
+  .about-trust-strip {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .heritage-stats-grid {
+    gap: 10px !important;
+  }
+
+  .heritage-stat-num {
+    font-size: 18px !important;
+  }
+
+  .sacred-moments-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .sacred-moment-card {
+    height: 120px !important;
+  }
+
+  .package-footer-lux,
+  .package-card-footer {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+
+  .package-action-btns {
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  .package-action-btns .btn-book-sm,
+  .package-action-btns .btn-whatsapp-sm {
+    flex: 1 1 auto !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+  }
+
+  table.pricing-table th,
+  table.pricing-table td {
+    padding: 8px 5px !important;
+    font-size: 11px !important;
+    word-break: break-word !important;
+  }
+}
+
+@media (max-width: 350px) {
+  .heritage-stats-grid,
+  .sacred-moments-grid {
+    grid-template-columns: 1fr !important;
   }
 }

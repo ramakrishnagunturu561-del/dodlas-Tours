@@ -711,7 +711,7 @@ body.dodla-ut-modal-open {
     padding: 22px 26px 18px;
   }
   .dodla-ut-slide {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
   .dodla-ut-photo-wrap {
@@ -742,17 +742,17 @@ body.dodla-ut-modal-open {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .dodla-ut-modal {
     padding: 10px;
-    width: 100vw;
-    max-width: 100vw;
+    width: 100%;
+    max-width: 100%;
     left: 0;
-    right: auto;
+    right: 0;
   }
   .dodla-ut-dialog {
     width: 100%;
-    max-width: calc(100vw - 20px);
+    max-width: 100%;
     padding: 18px 14px 16px;
     border-radius: 18px;
   }
@@ -770,11 +770,16 @@ body.dodla-ut-modal-open {
     font-size: 12px;
     line-height: 1.4;
   }
+  .dodla-ut-viewport,
+  .dodla-ut-carousel-wrap,
   .dodla-ut-slide,
   .dodla-ut-info,
   .dodla-ut-photo-wrap {
     max-width: 100%;
     min-width: 0;
+  }
+  .dodla-ut-slide {
+    overflow: hidden;
   }
   .dodla-ut-photo-wrap {
     height: 170px;
@@ -808,12 +813,12 @@ body.dodla-ut-modal-open {
     top: 85px;
   }
 
-  /* On mobile: compact horizontal left-side floating card at bottom-left,
-     preserving 76px clearance on the right so untouched WhatsApp & BackToTop buttons never collide */
+  /* On mobile (<= 640px): ultra-compact sleek bottom-left launcher pill
+     so page text/cards/menu stay unobstructed and WA/Back-to-Top have clean right margin */
   @keyframes dodlaUtCardInMobile {
     from {
       opacity: 0.85;
-      transform: translateY(14px);
+      transform: translateY(10px);
     }
     to {
       opacity: 1;
@@ -822,77 +827,72 @@ body.dodla-ut-modal-open {
   }
   .dodla-ut-float-card {
     top: auto;
-    bottom: 12px;
+    bottom: 14px;
     left: 10px;
-    right: 76px;
+    right: auto;
     width: auto;
-    max-width: calc(100vw - 86px);
+    max-width: calc(100vw - 72px);
+    border-radius: 50px;
+    border-width: 1.5px;
+    box-shadow: 0 8px 22px rgba(6, 31, 22, 0.3);
     transform: none;
     animation: dodlaUtCardInMobile 0.25s ease forwards;
   }
   .dodla-ut-float-top {
-    padding: 5px 8px 5px 10px;
+    padding: 7px 10px 7px 14px;
+    border-bottom: 0;
+    border-radius: 50px;
+    gap: 8px;
   }
   .dodla-ut-float-kicker {
-    font-size: 10px;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .dodla-ut-float-kicker::after {
+    content: " →";
+    color: #FFFFFF;
+    font-weight: 800;
   }
   .dodla-ut-float-close {
     width: 20px;
     height: 20px;
   }
-  .dodla-ut-float-slide {
-    display: grid;
-    grid-template-columns: 88px minmax(0, 1fr);
-    align-items: stretch;
-  }
-  .dodla-ut-float-img-wrap {
-    height: auto;
-    min-height: 82px;
-  }
-  .dodla-ut-float-badge {
-    left: 4px;
-    right: 4px;
-    bottom: 4px;
-    padding: 2px 4px;
-    font-size: 9px;
-    white-space: nowrap;
-    justify-content: center;
-    text-align: center;
-  }
-  .dodla-ut-float-counter {
-    display: none;
-  }
-  .dodla-ut-float-arrow {
-    width: 20px;
-    height: 20px;
-    top: 30px;
-  }
-  .dodla-ut-float-arrow.prev {
-    left: 4px;
-  }
-  .dodla-ut-float-arrow.next {
-    left: 64px;
-    right: auto;
-  }
-  .dodla-ut-float-body {
-    padding: 7px 9px 7px;
-    min-width: 0;
-  }
-  .dodla-ut-float-title {
-    font-size: 12.5px;
-    margin-bottom: 3px;
-    min-height: 0;
-    -webkit-line-clamp: 1;
-  }
-  .dodla-ut-float-date {
-    font-size: 10.5px;
-    margin-bottom: 6px;
-  }
-  .dodla-ut-float-btn {
-    padding: 5px 10px;
-    font-size: 11px;
-  }
+  .dodla-ut-float-media-wrap,
   .dodla-ut-float-footer {
-    padding: 0 9px 6px;
+    display: none !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .dodla-ut-dialog {
+    padding: 14px 12px 12px;
+    border-radius: 14px;
+  }
+  .dodla-ut-header {
+    padding: 0 32px;
+  }
+  .dodla-ut-heading {
+    font-size: 17px;
+  }
+  .dodla-ut-tour-title {
+    font-size: 16.5px;
+  }
+  .dodla-ut-photo-wrap {
+    height: 148px;
+  }
+  .dodla-ut-thumbs {
+    gap: 6px;
+  }
+  .dodla-ut-float-card {
+    bottom: 14px;
+    left: 8px;
+    max-width: calc(100vw - 68px);
+  }
+  .dodla-ut-float-top {
+    padding: 6px 9px 6px 12px;
+  }
+  .dodla-ut-float-kicker {
+    font-size: 10.5px;
   }
 }
