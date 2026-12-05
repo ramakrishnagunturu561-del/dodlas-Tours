@@ -8,6 +8,157 @@
   display: none !important;
 }
 
+/* ==========================================================================
+   0. TOP MOVING UPCOMING TOURS ANNOUNCEMENT BAR (EVERY PAGE)
+   ========================================================================== */
+@keyframes dodlaUtTickerMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.dodla-ut-ticker {
+  width: 100%;
+  max-width: 100%;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(90deg, #041911 0%, #0A2E20 50%, #041911 100%);
+  border-bottom: 1.5px solid #D4AF37;
+  color: #FFFFFF;
+  position: relative;
+  z-index: 995;
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', 'Noto Sans Telugu', sans-serif);
+}
+
+.dodla-ut-ticker-label {
+  flex: 0 0 auto;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  background: linear-gradient(135deg, #061F16 0%, #10422F 100%);
+  border-right: 1.5px solid #D4AF37;
+  color: #D4AF37;
+  font-family: var(--font-serif, 'Cinzel', 'Noto Sans Telugu', Georgia, serif);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.dodla-ut-ticker-viewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18px, #000 calc(100% - 18px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18px, #000 calc(100% - 18px), transparent 100%);
+}
+
+.dodla-ut-ticker-track {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+  animation: dodlaUtTickerMarquee 44s linear infinite;
+}
+
+.dodla-ut-ticker:hover .dodla-ut-ticker-track,
+.dodla-ut-ticker:focus-within .dodla-ut-ticker-track {
+  animation-play-state: paused;
+}
+
+.dodla-ut-ticker-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding-right: 16px;
+}
+
+.dodla-ut-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  line-height: 1;
+  color: #F4EFE6;
+}
+
+.dodla-ut-ticker-name {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.dodla-ut-ticker-dash {
+  color: #D4AF37;
+  font-weight: 700;
+}
+
+.dodla-ut-ticker-date {
+  color: #F4D06F;
+  font-weight: 600;
+}
+
+.dodla-ut-ticker-sep {
+  color: rgba(212, 175, 55, 0.55);
+  font-weight: 700;
+}
+
+.dodla-ut-ticker-countdown {
+  color: #FFF4CC;
+  background: rgba(212, 175, 55, 0.16);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  padding: 2px 8px;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dodla-ut-ticker-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+  color: #061F16 !important;
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none !important;
+  letter-spacing: 0.03em;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.dodla-ut-ticker-cta:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  color: #061F16 !important;
+}
+
+.dodla-ut-ticker-star {
+  color: #D4AF37;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dodla-ut-ticker-track {
+    animation-duration: 90s;
+  }
+}
+
 /* Lock scroll smoothly only when full modal is open */
 body.dodla-ut-modal-open {
   overflow: hidden !important;
@@ -789,6 +940,31 @@ body.dodla-ut-modal-open {
 }
 
 @media (max-width: 640px) {
+  .dodla-ut-ticker {
+    height: 32px;
+  }
+  .dodla-ut-ticker-label {
+    padding: 0 9px;
+    font-size: 10px;
+    gap: 4px;
+    letter-spacing: 0.05em;
+  }
+  .dodla-ut-ticker-label svg {
+    width: 11px;
+    height: 11px;
+  }
+  .dodla-ut-ticker-item {
+    font-size: 11.5px;
+    gap: 6px;
+  }
+  .dodla-ut-ticker-countdown {
+    font-size: 10px;
+    padding: 1.5px 6px;
+  }
+  .dodla-ut-ticker-cta {
+    font-size: 10px;
+    padding: 2px 8px;
+  }
   .dodla-ut-modal {
     padding: 10px;
     width: 100%;

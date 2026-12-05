@@ -4,7 +4,6 @@
   if (window.__dodlaUpcomingInitialized) return;
   window.__dodlaUpcomingInitialized = true;
 
-  var POPUP_DISMISSED_KEY = 'dodla_upcoming_popup_dismissed';
   var WA_PHONE = '919848124759';
   var FALLBACK_IMG = 'images/slideshow/slide-1.jpg';
   var AUTO_SLIDE_MS = 4500; // 4.5 seconds smooth rotation
@@ -393,18 +392,31 @@
     return exactResults.concat(recurringResults);
   }
 
-  function getSessionFlag(key) {
-    try {
-      return sessionStorage.getItem(key) === 'true';
-    } catch (e) {
-      return false;
+  function formatTickerCountdown(item, lang) {
+    if (item.isRecurring) {
+      return lang === 'te' ? item.tour.scheduleBadgeTe : item.tour.scheduleBadgeEn;
     }
+    var daysRemaining = item.daysRemaining;
+    if (lang === 'te') {
+      if (daysRemaining === 0) return 'నేడే బయలుదేరుతుంది';
+      if (daysRemaining === 1) return 'రేపే బయలుదేరుతుంది';
+      return daysRemaining + ' రోజుల్లో బయలుదేరుతుంది';
+    }
+    if (daysRemaining === 0) return 'Departing Today';
+    if (daysRemaining === 1) return 'Departing Tomorrow';
+    return 'Departing in ' + daysRemaining + ' Days';
   }
 
-  function setSessionFlag(key) {
-    try {
-      sessionStorage.setItem(key, 'true');
-    } catch (e) {}
+  function isHomepage() {
+    var path = (window.location.pathname || '').toLowerCase();
+    if (!path || path.charAt(path.length - 1) === '/') return true;
+    var file = path.split('/').pop();
+    return file === '' || file === 'index.html' || file === 'index' || file === 'index.htm';
+  }
+
+  function clearLegacyDismissedFlags() {
+    try { sessionStorage.removeItem('dodla_upcoming_popup_dismissed'); } catch (e) {}
+    try { localStorage.removeItem('dodla_upcoming_popup_dismissed'); } catch (e) {}
   }
 
   function buildWhatsAppHref(item, lang) {
@@ -424,7 +436,11 @@
   };
 
   function mountUpcomingAds() {
-    if (document.getElementById('dodlaUpcomingModal') || document.getElementById('dodlaUpcomingCard')) {
+    if (
+      document.getElementById('dodlaUpcomingTicker') ||
+      document.getElementById('dodlaUpcomingModal') ||
+      document.getElementById('dodlaUpcomingCard')
+    ) {
       return;
     }
 
@@ -443,6 +459,23 @@
       cardTimer: null,
       closeAnimTimer: null
     };
+
+    var tickerBar = document.createElement('div');
+    tickerBar.id = 'dodlaUpcomingTicker';
+    tickerBar.className = 'dodla-ut-ticker';
+    tickerBar.setAttribute('role', 'region');
+    tickerBar.setAttribute('aria-label', 'Upcoming Tours Announcement');
+
+    var topbarEl = document.querySelector('.luxury-topbar');
+    var headerEl = document.querySelector('header.luxury-navbar-wrap, header');
+    var mountAnchor = topbarEl || headerEl;
+    if (mountAnchor && mountAnchor.parentNode) {
+      mountAnchor.parentNode.insertBefore(tickerBar, mountAnchor);
+    } else if (document.body.firstChild) {
+      document.body.insertBefore(tickerBar, document.body.firstChild);
+    } else {
+      document.body.appendChild(tickerBar);
+    }
 
     var modal = document.createElement('div');
     modal.id = 'dodlaUpcomingModal';
@@ -484,6 +517,7 @@
       var dotsHtml = '';
       var cardSlidesHtml = '';
       var cardDotsHtml = '';
+      var tickerItemsHtml = '';
 
       for (var i = 0; i < total; i++) {
         var item = state.upcoming[i];
@@ -494,8 +528,21 @@
         var metaPrefix = item.isRecurring ? schedLabel : depLabel;
         var countdown = formatCountdownBadge(item, lang);
         var compactCountdown = formatCompactCountdown(item, lang);
+        var tickerCountdown = formatTickerCountdown(item, lang);
         var waHref = buildWhatsAppHref(item, lang);
         var recurringCls = item.isRecurring ? ' recurring' : '';
+
+        tickerItemsHtml +=
+          '<span class="dodla-ut-ticker-item">' +
+            '<strong class="dodla-ut-ticker-name">' + escapeHtml(tTitle) + '</strong>' +
+            '<span class="dodla-ut-ticker-dash">&ndash;</span>' +
+            '<span class="dodla-ut-ticker-date">' + escapeHtml(tDate) + '</span>' +
+            '<span class="dodla-ut-ticker-sep">|</span>' +
+            '<span class="dodla-ut-ticker-countdown">' + escapeHtml(tickerCountdown) + '</span>' +
+            '<span class="dodla-ut-ticker-sep">|</span>' +
+            '<a href="' + escapeHtml(t.url) + '" class="dodla-ut-ticker-cta">' + escapeHtml(viewToursLabel) + ' &rarr;</a>' +
+          '</span>' +
+          '<span class="dodla-ut-ticker-star" aria-hidden="true">&#10022;</span>';
 
         var thumbsHtml = '';
         for (var k = 0; k < t.highlights.length; k++) {
@@ -635,6 +682,18 @@
           '<span class="dodla-ut-float-step" id="dodlaUtCardStepText">' + (state.cardIndex + 1) + ' / ' + total + '</span>' +
         '</div>';
 
+      tickerBar.innerHTML =
+        '<div class="dodla-ut-ticker-label">' +
+          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>' +
+          '<span>' + escapeHtml(headingText) + '</span>' +
+        '</div>' +
+        '<div class="dodla-ut-ticker-viewport">' +
+          '<div class="dodla-ut-ticker-track">' +
+            '<div class="dodla-ut-ticker-group">' + tickerItemsHtml + '</div>' +
+            '<div class="dodla-ut-ticker-group" aria-hidden="true">' + tickerItemsHtml + '</div>' +
+          '</div>' +
+        '</div>';
+
       bindEvents();
     }
 
@@ -744,7 +803,6 @@
       if (!state.isModalOpen) return;
       state.isModalOpen = false;
       stopModalAutoSlide();
-      setSessionFlag(POPUP_DISMISSED_KEY);
       document.body.classList.remove('dodla-ut-modal-open');
       modal.classList.remove('dodla-ut-from-left');
       modal.classList.add('dodla-ut-closing-to-left');
@@ -828,13 +886,6 @@
         });
       }
 
-      var ctas = modal.querySelectorAll('.dodla-ut-btn-book, .dodla-ut-btn-wa');
-      for (var c = 0; c < ctas.length; c++) {
-        ctas[c].addEventListener('click', function () {
-          setSessionFlag(POPUP_DISMISSED_KEY);
-        });
-      }
-
       if (carousel && state.upcoming.length > 1) {
         carousel.addEventListener('mouseenter', stopModalAutoSlide);
         carousel.addEventListener('mouseleave', startModalAutoSlide);
@@ -876,13 +927,30 @@
       renderAll();
     });
 
+    clearLegacyDismissedFlags();
     renderAll();
 
-    if (!getSessionFlag(POPUP_DISMISSED_KEY)) {
+    if (isHomepage()) {
       openModal(false);
     } else {
       showCard();
     }
+
+    // Handle browser back/forward cache (bfcache) restores consistently
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) {
+        if (isHomepage()) {
+          openModal(false);
+        } else {
+          state.isModalOpen = false;
+          stopModalAutoSlide();
+          modal.classList.add('dodla-ut-hidden');
+          modal.classList.remove('dodla-ut-closing-to-left', 'dodla-ut-from-left');
+          document.body.classList.remove('dodla-ut-modal-open');
+          showCard();
+        }
+      }
+    });
   }
 
   if (document.readyState === 'loading') {

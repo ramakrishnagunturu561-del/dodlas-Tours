@@ -3351,7 +3351,7 @@
     
     var blocks = rootNode.querySelectorAll(blockSelector);
     blocks.forEach(function(el) {
-      if (el.closest('.luxury-lang-switch') || el.closest('#dodlaUpcomingModal, #dodlaUpcomingCard') || el.closest('script') || el.closest('style')) return;
+      if (el.closest('.luxury-lang-switch') || el.closest('#dodlaUpcomingModal, #dodlaUpcomingCard, #dodlaUpcomingTicker') || el.closest('script') || el.closest('style')) return;
       if (el.querySelector('a, button, input, select, textarea, form, [onclick], .luxury-dropdown, .dropdown-menu')) {
         return;
       }
@@ -3410,7 +3410,7 @@
             return NodeFilter.FILTER_REJECT;
           }
           if (node.parentElement.closest('.luxury-lang-switch') || 
-              node.parentElement.closest('#dodlaUpcomingModal, #dodlaUpcomingCard') ||
+              node.parentElement.closest('#dodlaUpcomingModal, #dodlaUpcomingCard, #dodlaUpcomingTicker') ||
               node.parentElement.closest('[data-i18n-translated="true"]')) {
             return NodeFilter.FILTER_REJECT;
           }

@@ -1422,12 +1422,12 @@ img {
 .luxury-footer-wrap {
   background: linear-gradient(180deg, #061F16 0%, #061F16 100%) !important;
   color: #D3C4B7 !important;
-  padding: 65px 0 28px 0 !important;
+  padding: 0 !important;
   position: relative !important;
   width: 100% !important;
   box-sizing: border-box !important;
   border-top: 3px solid #C5A059 !important;
-  font-size: 13.5px !important;
+  font-size: 12.5px !important;
   clear: both !important;
 }
 
@@ -4758,11 +4758,11 @@ h4.reservation-room_name,
   padding: 4px 10px !important;
 }
 
-/* Navbar unified desktop sizing (Enlarged & ExtraBold 800 in English & Telugu) */
+/* Navbar unified desktop sizing (Enlarged & ExtraBold 800 in English & Telugu, generous centered spacing) */
 .luxury-navbar {
-  min-height: 94px !important;
+  min-height: 92px !important;
   padding: 12px 0 !important;
-  gap: 8px !important;
+  gap: 20px !important;
 }
 .luxury-navbar .original-brand-logo,
 .luxury-brand .original-brand-logo,
@@ -4774,7 +4774,9 @@ h4.reservation-room_name,
   object-fit: contain !important;
 }
 .luxury-nav-menu {
-  gap: 4px !important;
+  flex: 1 1 auto !important;
+  justify-content: center !important;
+  gap: 14px !important;
 }
 .luxury-nav-item.active > .luxury-nav-link,
 .luxury-nav-link.active {
@@ -4782,8 +4784,8 @@ h4.reservation-room_name,
   color: #FFFFFF !important;
   font-weight: 800 !important;
   border-radius: 50px !important;
-  padding: 9px 13px !important;
-  font-size: 20px !important;
+  padding: 9px 16px !important;
+  font-size: 18px !important;
   line-height: 1.25 !important;
   white-space: nowrap !important;
   box-shadow: 0 4px 14px rgba(10, 46, 32, 0.25) !important;
@@ -4792,10 +4794,10 @@ h4.reservation-room_name,
   color: #0A2E20 !important;
   font-weight: 800 !important;
   white-space: nowrap !important;
-  padding: 9px 8px !important;
-  font-size: 20px !important;
+  padding: 9px 13px !important;
+  font-size: 18px !important;
   line-height: 1.25 !important;
-  letter-spacing: 0 !important;
+  letter-spacing: 0.01em !important;
   transition: all 0.25s ease !important;
 }
 .luxury-nav-link:hover {
@@ -5277,28 +5279,86 @@ h4.reservation-room_name,
   box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45) !important;
 }
 
-/* Footer in Deep Forest Green */
+/* Footer in Deep Forest Green (Balanced Clean Proportions across all 61 pages) */
 .luxury-footer {
   background: #061F16 !important;
   color: #E1EFEA !important;
+  padding: 0 !important;
   border-top: 2px solid #D4AF37 !important;
   position: relative;
   overflow: hidden;
 }
+.luxury-footer > .luxury-container {
+  padding-top: 38px !important;
+  padding-bottom: 18px !important;
+}
+.luxury-footer div[style*="grid-template-columns"],
+.luxury-footer-grid {
+  display: grid !important;
+  grid-template-columns: 1.4fr 1fr 1fr 1.3fr !important;
+  gap: 28px !important;
+  margin-bottom: 24px !important;
+  align-items: start !important;
+}
+.luxury-footer a[style*="margin-bottom: 14px"],
+.luxury-footer a[style*="margin-bottom: 18px"],
+.luxury-footer-col > div[style*="margin-bottom:16px"] {
+  margin-bottom: 10px !important;
+}
+.luxury-footer img {
+  height: 46px !important;
+  max-height: 48px !important;
+  width: auto !important;
+  max-width: 220px !important;
+}
+.luxury-footer p {
+  font-size: 13.5px !important;
+  line-height: 1.58 !important;
+  margin-bottom: 10px !important;
+}
+.luxury-footer div[style*="margin-bottom: 8px"] {
+  margin-bottom: 6px !important;
+}
+.luxury-footer ul,
+.luxury-footer .footer-link-list {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 1.78 !important;
+  font-size: 13.5px !important;
+  gap: 4px !important;
+}
+.luxury-footer ul li,
+.luxury-footer .footer-link-list li {
+  margin-bottom: 2px !important;
+  line-height: 1.72 !important;
+}
+.luxury-footer div[style*="line-height: 1.7"],
+.luxury-footer div[style*="line-height: 1.8"],
+.luxury-footer div[style*="line-height:1.6"] {
+  font-size: 13.5px !important;
+  line-height: 1.58 !important;
+  margin-bottom: 10px !important;
+  gap: 6px !important;
+}
+.luxury-footer div[style*="line-height: 1.7"] > div {
+  margin-bottom: 5px !important;
+  gap: 8px !important;
+}
 .footer-gopuram-watermark-left {
   position: absolute;
-  left: 20px;
+  left: 18px;
   bottom: 0;
-  width: 140px;
-  opacity: 0.12;
+  width: 112px;
+  opacity: 0.1;
   pointer-events: none;
 }
 .footer-gopuram-watermark-right {
   position: absolute;
-  right: 20px;
+  right: 18px;
   bottom: 0;
-  width: 140px;
-  opacity: 0.12;
+  width: 112px;
+  opacity: 0.1;
   pointer-events: none;
 }
 .luxury-footer a {
@@ -5308,18 +5368,26 @@ h4.reservation-room_name,
 .luxury-footer a:hover {
   color: #D4AF37 !important;
 }
-.luxury-footer-heading {
+.luxury-footer-heading,
+.luxury-footer h4,
+.footer-col-title {
   color: #D4AF37 !important;
-  font-family: var(--font-serif);
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 18px;
+  font-family: var(--font-serif) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  margin-top: 0 !important;
+  margin-bottom: 12px !important;
+}
+.luxury-footer .luxury-footer-heading[style*="margin-top: 18px"] {
+  margin-top: 14px !important;
+  margin-bottom: 8px !important;
+  font-size: 13px !important;
 }
 .social-icon-circle {
-  width: 36px;
-  height: 36px;
+  width: 34px !important;
+  height: 34px !important;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(212, 175, 55, 0.3);
@@ -5328,19 +5396,29 @@ h4.reservation-room_name,
   justify-content: center;
   color: #D4AF37;
   transition: all 0.25s ease;
-  margin-right: 8px;
+  margin-right: 8px !important;
   text-decoration: none;
+}
+.social-icon-circle svg {
+  width: 14px;
+  height: 14px;
 }
 .social-icon-circle:hover {
   background: #D4AF37;
   color: #061F16;
   transform: translateY(-2px);
 }
-.luxury-footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
-  padding: 20px 0 !important;
-  font-size: 12.5px;
+.luxury-footer-bottom,
+.luxury-footer > .luxury-container > div[style*="border-top"] {
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+  padding: 15px 0 4px !important;
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
   color: #A3BFB4 !important;
+}
+.luxury-footer-bottom > div[style*="padding:18px 0"] {
+  padding: 0 !important;
+  border-top: 0 !important;
 }
 
 /* Inner Page Banner in Deep Forest Green */
@@ -5438,7 +5516,8 @@ h4.reservation-room_name,
   }
   .luxury-footer [style*="grid-template-columns"] {
     grid-template-columns: 1fr 1fr !important;
-    gap: 32px !important;
+    gap: 18px 20px !important;
+    margin-bottom: 14px !important;
   }
 }
 
@@ -5460,12 +5539,13 @@ h4.reservation-room_name,
   }
   .luxury-footer [style*="grid-template-columns"] {
     grid-template-columns: 1fr !important;
-    gap: 28px !important;
+    gap: 14px !important;
+    margin-bottom: 12px !important;
   }
   .luxury-footer-bottom {
     flex-direction: column !important;
     text-align: center !important;
-    gap: 12px !important;
+    gap: 6px !important;
   }
 }
 
@@ -5644,8 +5724,8 @@ html.dodla-lang-te .hero-title-group,
   .luxury-topbar .luxury-container {
     width: 98% !important;
     max-width: 98% !important;
-    padding-left: 4px !important;
-    padding-right: 4px !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
   }
   .luxury-topbar,
   .luxury-topbar-item,
@@ -5661,8 +5741,8 @@ html.dodla-lang-te .hero-title-group,
     letter-spacing: 0.05em !important;
   }
   .luxury-navbar {
-    min-height: 92px !important;
-    gap: 3px !important;
+    min-height: 90px !important;
+    gap: 12px !important;
   }
   .luxury-navbar .original-brand-logo,
   .luxury-brand .original-brand-logo,
@@ -5672,27 +5752,44 @@ html.dodla-lang-te .hero-title-group,
     max-width: 148px !important;
   }
   .luxury-nav-menu {
-    gap: 0px !important;
+    flex: 1 1 auto !important;
+    justify-content: center !important;
+    gap: 8px !important;
   }
   .luxury-nav-link {
-    font-size: 19px !important;
+    font-size: 16.5px !important;
     font-weight: 800 !important;
-    padding: 8px 3.5px !important;
-    letter-spacing: 0 !important;
+    padding: 8px 9px !important;
+    letter-spacing: 0.01em !important;
   }
   .luxury-nav-item.active > .luxury-nav-link,
   .luxury-nav-link.active {
-    font-size: 19px !important;
+    font-size: 16.5px !important;
     font-weight: 800 !important;
-    padding: 8px 8px !important;
+    padding: 8px 13px !important;
   }
   .luxury-nav-cta .btn-gold-pill {
-    padding: 10px 12px !important;
-    min-width: 136px !important;
-    height: 46px !important;
-    font-size: 16px !important;
+    padding: 10px 14px !important;
+    min-width: 142px !important;
+    height: 44px !important;
+    font-size: 15.5px !important;
     font-weight: 800 !important;
     gap: 5px !important;
+  }
+}
+
+@media (max-width: 1415px) and (min-width: 1351px) {
+  .luxury-nav-menu {
+    gap: 5px !important;
+  }
+  .luxury-nav-link {
+    font-size: 15.5px !important;
+    padding: 8px 7px !important;
+  }
+  .luxury-nav-item.active > .luxury-nav-link,
+  .luxury-nav-link.active {
+    font-size: 15.5px !important;
+    padding: 8px 11px !important;
   }
 }
 
@@ -6317,6 +6414,7 @@ html.dodla-lang-te .itinerary-card-desc,
     width: 100% !important;
     max-width: 100% !important;
     flex-direction: column !important;
+    flex: none !important;
     justify-content: flex-start !important;
     align-items: stretch !important;
     padding: 12px 16px 20px !important;
@@ -6487,7 +6585,8 @@ html.dodla-lang-te .itinerary-card-desc,
   .luxury-footer div[style*="grid-template-columns"],
   .luxury-footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 28px !important;
+    gap: 22px 24px !important;
+    margin-bottom: 20px !important;
   }
 
   /* Long English/Telugu headings never push container right */
@@ -6559,25 +6658,33 @@ html.dodla-lang-te .itinerary-card-desc,
     line-height: 1.55 !important;
   }
 
-  /* Footer stacks cleanly to 1 column <= 768px */
+  /* Footer stacks cleanly to 1 column <= 768px with balanced readable spacing */
+  .luxury-footer > .luxury-container {
+    padding-top: 28px !important;
+    padding-bottom: 16px !important;
+  }
+
   footer div[style*="grid-template-columns"],
   .luxury-footer div[style*="grid-template-columns"],
   .luxury-footer-grid,
   .footer-top-grid,
   .footer-grid {
     grid-template-columns: 1fr !important;
-    gap: 24px !important;
+    gap: 18px !important;
+    margin-bottom: 16px !important;
   }
 
   .luxury-footer-bottom > div,
+  .luxury-footer > .luxury-container > div[style*="border-top"],
   .footer-bottom-bar {
     flex-direction: column !important;
     align-items: center !important;
     text-align: center !important;
-    gap: 10px !important;
+    gap: 8px !important;
   }
 
-  .luxury-footer-bottom > div > div {
+  .luxury-footer-bottom > div > div,
+  .luxury-footer > .luxury-container > div[style*="border-top"] > div {
     justify-content: center !important;
     flex-wrap: wrap !important;
   }
