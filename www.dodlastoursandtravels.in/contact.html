@@ -316,6 +316,9 @@
               <span>Send Message to Office via WhatsApp</span>
               <svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none"/></svg>
             </button>
+
+            <div id="contactErrorMsg" role="alert" style="display:none; background:#FFF3E0; border:1px solid #FFB74D; border-radius:10px; padding:12px 16px; margin-top:14px; color:#8D4E00; font-size:13.5px;"></div>
+            <div id="contactSuccessMsg" role="status" aria-live="polite" style="display:none; background:#E8F5E9; border:1px solid #81C784; border-radius:10px; padding:18px 20px; text-align:center; margin-top:16px; color:#2E7D32; font-size:14px; line-height:1.6;"></div>
           </form>
         </div>
       </div>
@@ -508,7 +511,134 @@
 
   <!-- VANILLA JAVASCRIPT LOGIC -->
   <script>
-syncOfficeMapLanguage(initialLang);
+    (function () {
+      'use strict';
+
+      var WA_PHONE = '919848124759';
+
+      function getVal(id) {
+        var el = document.getElementById(id);
+        return el ? String(el.value || '').trim() : '';
+      }
+
+      function setMsg(el, text, isHtml) {
+        if (!el) return;
+        if (isHtml) {
+          el.innerHTML = text;
+        } else {
+          el.textContent = text;
+        }
+        el.style.display = 'block';
+      }
+
+      function hideEl(el) {
+        if (el) el.style.display = 'none';
+      }
+
+      function isTelugu() {
+        return (document.documentElement.lang || '').toLowerCase() === 'te';
+      }
+
+      window.handleContactSubmit = function (event) {
+        if (event && typeof event.preventDefault === 'function') {
+          event.preventDefault();
+        }
+
+        var form = document.getElementById('contactForm');
+        var errBox = document.getElementById('contactErrorMsg');
+        var okBox = document.getElementById('contactSuccessMsg');
+        hideEl(errBox);
+        hideEl(okBox);
+
+        if (form && typeof form.checkValidity === 'function' && !form.checkValidity()) {
+          if (typeof form.reportValidity === 'function') form.reportValidity();
+          setMsg(errBox, isTelugu()
+            ? 'దయచేసి అవసరమైన అన్ని వివరాలను మరియు చెల్లుబాటు అయ్యే 10 అంకెల మొబైల్ నంబర్‌ను నమోదు చేయండి.'
+            : 'Please fill in all required fields with a valid 10-digit mobile number.');
+          return false;
+        }
+
+        var name = getVal('cName');
+        var mobile = getVal('cMobile');
+        var email = getVal('cEmail');
+        var tour = getVal('cTour');
+        var travellers = getVal('cTravellers');
+        var month = getVal('cMonth');
+        var message = getVal('cMessage');
+
+        var mobileDigits = mobile.replace(/\D/g, '');
+        if (!name || mobileDigits.length !== 10 || !tour) {
+          setMsg(errBox, isTelugu()
+            ? 'దయచేసి పేరు, 10 అంకెల మొబైల్ నంబర్ మరియు యాత్ర వివరాలను తప్పనిసరిగా ఇవ్వండి.'
+            : 'Please provide your Name, a valid 10-digit Mobile Number, and select a Tour / Yatra of interest.');
+          return false;
+        }
+
+        var lines = [
+          "Namaste Dodla's Tours & Travels,",
+          'I am contacting the Vijayawada Head Office regarding:',
+          'Name: ' + name,
+          'Mobile: ' + mobileDigits
+        ];
+        if (email) lines.push('Email: ' + email);
+        lines.push('Tour / Yatra: ' + tour);
+        if (travellers) lines.push('Travellers: ' + travellers);
+        if (month) lines.push('Expected Month: ' + month);
+        if (message) lines.push('Special Requests: ' + message);
+
+        var waUrl = 'https://api.whatsapp.com/send?phone=' + WA_PHONE + '&text=' + encodeURIComponent(lines.join('\n'));
+        try {
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+        } catch (e) {}
+
+        if (okBox) {
+          okBox.innerHTML = '';
+          var strong = document.createElement('strong');
+          strong.textContent = isTelugu()
+            ? '✔ ధన్యవాదాలు! మీ సందేశం వాట్సాప్ ద్వారా పంపడానికి సిద్ధమైంది.'
+            : '✔ Thank you! Your office enquiry is ready on WhatsApp.';
+          var sub = document.createElement('div');
+          sub.textContent = isTelugu()
+            ? 'విజయవాడలోని దొడ్లాస్ కార్యాలయం త్వరలో మిమ్మల్ని సంప్రదిస్తుంది.'
+            : 'Our Vijayawada concierge team will assist you shortly.';
+          var link = document.createElement('a');
+          link.href = waUrl;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = isTelugu() ? 'వాట్సాప్ చాట్ తెరవండి →' : 'Open WhatsApp Chat →';
+          link.style.cssText = 'color:#0A2E20;font-weight:700;text-decoration:underline;display:inline-block;margin-top:6px;';
+          okBox.appendChild(strong);
+          okBox.appendChild(sub);
+          okBox.appendChild(link);
+          okBox.style.display = 'block';
+        }
+        return false;
+      };
+
+      function syncOfficeMapLanguage(lang) {
+        var iframe = document.getElementById('officeMapIframe');
+        if (!iframe) return;
+        var base = iframe.getAttribute('data-base-src');
+        if (!base) return;
+        var targetHl = lang === 'te' ? 'te' : 'en';
+        var desiredSrc = base + (base.indexOf('?') === -1 ? '?' : '&') + 'hl=' + targetHl;
+        if (iframe.getAttribute('src') !== desiredSrc) {
+          iframe.setAttribute('src', desiredSrc);
+        }
+      }
+
+      var initialLang = 'en';
+      try {
+        initialLang = localStorage.getItem('dodla_lang') || 'en';
+      } catch (e) {}
+      syncOfficeMapLanguage(initialLang);
+
+      document.addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('.lang-btn[data-lang]') : null;
+        if (btn) {
+          syncOfficeMapLanguage(btn.getAttribute('data-lang'));
+        }
+      });
     })();
   </script>
   <script src="js/mobile-nav.js?v=1"></script>

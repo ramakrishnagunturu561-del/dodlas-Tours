@@ -380,7 +380,9 @@
               </button>
             </div>
 
-            <div id="enquirySuccessMsg" class="enquiry-success-msg">
+            <div id="enquiryErrorMsg" role="alert" style="display:none; background:#FFF3E0; border:1px solid #FFB74D; border-radius:10px; padding:12px 16px; margin-top:16px; color:#8D4E00; font-size:13.5px;"></div>
+
+            <div id="enquirySuccessMsg" class="enquiry-success-msg" role="status" aria-live="polite">
               <strong>&#10004; Thank you! Your tour enquiry has been registered.</strong><br>
               Dodla's senior yatra planning desk in Vijayawada will contact you shortly on your WhatsApp / mobile number.
             </div>
@@ -613,7 +615,133 @@
 
   <!-- VANILLA JAVASCRIPT LOGIC -->
   <script>
-</script>
+    (function () {
+      'use strict';
+
+      var WA_PHONE = '919848124759';
+
+      function val(id) {
+        var el = document.getElementById(id);
+        return el ? String(el.value || '').trim() : '';
+      }
+
+      function isTelugu() {
+        return (document.documentElement.lang || '').toLowerCase() === 'te';
+      }
+
+      function handleEnquirySubmit(e) {
+        if (e && typeof e.preventDefault === 'function') {
+          e.preventDefault();
+        }
+
+        var form = document.getElementById('tourEnquiryForm');
+        var errBox = document.getElementById('enquiryErrorMsg');
+        var okBox = document.getElementById('enquirySuccessMsg');
+        if (!form) return false;
+
+        if (errBox) errBox.style.display = 'none';
+        if (okBox) okBox.style.display = 'none';
+
+        if (typeof form.checkValidity === 'function' && !form.checkValidity()) {
+          if (typeof form.reportValidity === 'function') form.reportValidity();
+          if (errBox) {
+            errBox.textContent = isTelugu()
+              ? 'దయచేసి అవసరమైన అన్ని యాత్రా వివరాలు మరియు మీ పేరు, మొబైల్ నంబర్, నగరం నమోదు చేయండి.'
+              : 'Please complete all required tour and contact fields before submitting your enquiry.';
+            errBox.style.display = 'block';
+          }
+          return false;
+        }
+
+        var pkg = val('tourPackage');
+        var travelMonth = val('travelMonth');
+        var travelersCount = parseInt(val('travelersCount'), 10);
+        var foodPref = val('foodPref');
+        var roomPref = val('roomPref');
+        var devoteeName = val('devoteeName');
+        var devoteeMobile = val('devoteeMobile');
+        var devoteeCity = val('devoteeCity');
+        var seniorCount = val('seniorCount');
+        var specialNeeds = val('specialNeeds');
+
+        var mobileDigits = devoteeMobile.replace(/\D/g, '');
+        if (!pkg || !travelMonth || !travelersCount || travelersCount < 1 || !devoteeName || mobileDigits.length < 10 || mobileDigits.length > 13 || !devoteeCity) {
+          if (errBox) {
+            errBox.textContent = isTelugu()
+              ? 'దయచేసి సరైన 10 అంకెల మొబైల్ నంబర్, యాత్రికుల సంఖ్య మరియు అవసరమైన వివరాలను నమోదు చేయండి.'
+              : 'Please enter a valid 10-digit WhatsApp/mobile number, traveler count, and all required enquiry fields.';
+            errBox.style.display = 'block';
+          }
+          var mobileEl = document.getElementById('devoteeMobile');
+          if (mobileDigits.length < 10 && mobileEl) mobileEl.focus();
+          return false;
+        }
+
+        var msgLines = [
+          "Namaste Dodla's Tours & Travels,",
+          'I would like to submit a Tour Enquiry:',
+          'Package / Circuit: ' + pkg,
+          'Preferred Date / Month: ' + travelMonth,
+          'Total Travellers: ' + travelersCount
+        ];
+        if (seniorCount) msgLines.push('Senior Citizens (60+): ' + seniorCount);
+        if (foodPref) msgLines.push('Food Preference: ' + foodPref);
+        if (roomPref) msgLines.push('Room Occupancy: ' + roomPref);
+        msgLines.push('Name: ' + devoteeName);
+        msgLines.push('Mobile / WhatsApp: ' + devoteeMobile);
+        msgLines.push('City / Hometown: ' + devoteeCity);
+        if (specialNeeds) msgLines.push('Special Requests: ' + specialNeeds);
+
+        var waUrl = 'https://api.whatsapp.com/send?phone=' + WA_PHONE + '&text=' + encodeURIComponent(msgLines.join('\n'));
+        try {
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+        } catch (err) {}
+
+        if (okBox) {
+          okBox.innerHTML = '';
+          var strong = document.createElement('strong');
+          strong.textContent = isTelugu()
+            ? '✔ ధన్యవాదాలు! మీ టూర్ విచారణ నమోదు చేయబడింది.'
+            : '✔ Thank you! Your tour enquiry has been registered.';
+          var sub = document.createElement('div');
+          sub.textContent = isTelugu()
+            ? 'విజయవాడలోని దొడ్లాస్ సీనియర్ యాత్రా ప్లానింగ్ డెస్క్ త్వరలో మీ వాట్సాప్ / మొబైల్ నంబర్‌లో సంప్రదిస్తుంది.'
+            : "Dodla's senior yatra planning desk in Vijayawada will contact you shortly on your WhatsApp / mobile number.";
+          var link = document.createElement('a');
+          link.href = waUrl;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = isTelugu() ? 'వాట్సాప్ సందేశాన్ని తెరవండి →' : 'Open WhatsApp Enquiry →';
+          link.style.cssText = 'color:#0A2E20;font-weight:700;text-decoration:underline;display:inline-block;margin-top:8px;';
+          okBox.appendChild(strong);
+          okBox.appendChild(sub);
+          okBox.appendChild(link);
+          okBox.style.display = 'block';
+          if (typeof okBox.scrollIntoView === 'function') {
+            okBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }
+        return false;
+      }
+
+      function initEnquiryForm() {
+        var form = document.getElementById('tourEnquiryForm');
+        var waBtn = document.getElementById('btnWhatsAppSubmit');
+        if (form) {
+          form.addEventListener('submit', handleEnquirySubmit);
+        }
+        if (waBtn) {
+          waBtn.addEventListener('click', handleEnquirySubmit);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initEnquiryForm);
+      } else {
+        initEnquiryForm();
+      }
+    })();
+  </script>
   <script src="js/mobile-nav.js?v=1"></script>
   <script src="js/dodla-i18n.js?v=6"></script>
   <script src="js/upcoming-tours.js?v=7"></script>
