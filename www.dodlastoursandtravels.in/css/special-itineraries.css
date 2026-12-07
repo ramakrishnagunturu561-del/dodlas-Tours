@@ -1,0 +1,933 @@
+/* ==========================================================================
+   Dodla's Tours & Travels - Special Itineraries Module Styles
+   Matches Forest Green (#0A2E20 / #061F16), Ivory (#FAF6F0) & Gold (#D4AF37 / #C5A059)
+   ========================================================================== */
+
+.si-page-hero {
+  position: relative;
+  background: linear-gradient(135deg, #061F16 0%, #0A2E20 55%, #113C2B 100%);
+  color: #FAF6F0;
+  padding: 58px 0 48px;
+  border-bottom: 2px solid rgba(212, 175, 55, 0.35);
+  overflow: hidden;
+}
+
+.si-page-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 82% 22%, rgba(212, 175, 55, 0.14), transparent 52%);
+  pointer-events: none;
+}
+
+.si-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 920px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.si-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  border-radius: 50px;
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: #E8C766;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.si-hero-title {
+  font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.2;
+  margin: 0 0 10px 0;
+  letter-spacing: 0.02em;
+}
+
+.si-hero-te-title {
+  font-family: 'Noto Sans Telugu', 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(19px, 2.5vw, 26px);
+  font-weight: 700;
+  color: #E8C766;
+  line-height: 1.45;
+  margin: 0 0 16px 0;
+}
+
+.si-hero-desc {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: rgba(250, 246, 240, 0.92);
+  max-width: 760px;
+  margin: 0 auto 10px;
+}
+
+.si-hero-te-desc {
+  font-family: 'Noto Sans Telugu', sans-serif;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: rgba(247, 234, 214, 0.88);
+  max-width: 760px;
+  margin: 0 auto 22px;
+}
+
+.si-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(250, 246, 240, 0.72);
+  margin-top: 12px;
+}
+
+.si-breadcrumbs a {
+  color: #E8C766;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.si-breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.si-kpi-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.si-kpi-pill {
+  background: rgba(6, 31, 22, 0.65);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 12px;
+  padding: 10px 20px;
+  min-width: 150px;
+}
+
+.si-kpi-val {
+  display: block;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #D4AF37;
+}
+
+.si-kpi-lbl {
+  display: block;
+  font-size: 11.5px;
+  color: rgba(250, 246, 240, 0.85);
+  margin-top: 2px;
+}
+
+.si-main-section {
+  background: #FAF6F0;
+  padding: 52px 0 68px;
+}
+
+/* Search & Toolbar */
+.si-toolbar {
+  background: #FFFFFF;
+  border: 1px solid #E5D9C3;
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 32px;
+  box-shadow: 0 6px 20px rgba(6, 31, 22, 0.05);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.si-search-wrap {
+  position: relative;
+  flex: 1 1 300px;
+  max-width: 460px;
+}
+
+.si-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #7A8B84;
+  pointer-events: none;
+}
+
+.si-search-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 38px 11px 40px;
+  border-radius: 50px;
+  border: 1.5px solid #D7CAB2;
+  background: #FAF6F0;
+  color: #0A2E20;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.si-search-input:focus {
+  border-color: #C5A059;
+  background: #FFFFFF;
+}
+
+.si-search-clear {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #5E6E66;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 4px 6px;
+}
+
+.si-toolbar-meta {
+  font-size: 13.5px;
+  color: #1E382B;
+  font-weight: 600;
+}
+
+.si-back-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.si-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 50px;
+  border: 1.5px solid #0A2E20;
+  background: #FFFFFF;
+  color: #0A2E20;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.si-btn-outline:hover {
+  background: #0A2E20;
+  color: #FAF6F0;
+}
+
+/* State Switcher Chips */
+.si-state-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.si-state-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 50px;
+  border: 1px solid #DFD3BC;
+  background: #FFFFFF;
+  color: #0A2E20;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.si-state-pill:hover {
+  border-color: #C5A059;
+  background: #FFF9EC;
+}
+
+.si-state-pill.active {
+  background: #0A2E20;
+  color: #FAF6F0;
+  border-color: #0A2E20;
+}
+
+.si-state-pill-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 50px;
+  background: rgba(212, 175, 55, 0.22);
+  color: #9A7426;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.si-state-pill.active .si-state-pill-count {
+  background: #D4AF37;
+  color: #061F16;
+}
+
+/* 11-State Landing Cards Grid */
+.si-states-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.si-state-card {
+  position: relative;
+  display: block;
+  height: 350px;
+  border-radius: 18px;
+  overflow: hidden;
+  text-decoration: none;
+  background: #061F16;
+  box-shadow: 0 10px 28px rgba(6, 31, 22, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.si-state-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(6, 31, 22, 0.22);
+  border-color: rgba(212, 175, 55, 0.7);
+}
+
+.si-state-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.si-state-card:hover .si-state-card-img {
+  transform: scale(1.07);
+}
+
+.si-state-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 31, 22, 0.12) 0%, rgba(6, 31, 22, 0.42) 44%, rgba(6, 31, 22, 0.94) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 22px;
+}
+
+.si-state-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.si-state-index {
+  background: rgba(6, 31, 22, 0.78);
+  color: #FAF6F0;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 50px;
+}
+
+.si-tour-count-badge {
+  background: linear-gradient(135deg, #D4AF37, #C5A059);
+  color: #061F16;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 50px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.si-state-card-bottom {
+  color: #FFFFFF;
+}
+
+.si-state-tag {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #E8C766;
+  margin-bottom: 5px;
+}
+
+.si-state-name {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 23px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0 0 4px 0;
+  line-height: 1.2;
+}
+
+.si-state-subname {
+  font-size: 13px;
+  color: #F7EAD6;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+}
+
+.si-state-desc {
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: rgba(250, 246, 240, 0.88);
+  margin: 0 0 12px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.si-state-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #E8C766;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* Tour Cards Grid (State Listing & Search) */
+.si-tours-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.si-tour-card {
+  background: #FFFFFF;
+  border: 1px solid #E5D9C3;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 6px 20px rgba(6, 31, 22, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.si-tour-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 32px rgba(6, 31, 22, 0.12);
+  border-color: #C5A059;
+}
+
+.si-tour-media {
+  position: relative;
+  height: 220px;
+  background: #0A2E20;
+  overflow: hidden;
+}
+
+.si-tour-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.si-tour-card:hover .si-tour-img {
+  transform: scale(1.06);
+}
+
+.si-tour-state-chip {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(6, 31, 22, 0.88);
+  color: #F7EAD6;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  padding: 4px 11px;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.si-tour-duration-chip {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: linear-gradient(135deg, #D4AF37, #C5A059);
+  color: #061F16;
+  padding: 4px 11px;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.si-tour-duration-chip.si-chip-conflict {
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #F59E0B;
+}
+
+.si-tour-body {
+  padding: 20px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.si-tour-route {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #9A7426;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+.si-tour-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0A2E20;
+  margin: 0 0 8px 0;
+  line-height: 1.35;
+}
+
+.si-tour-summary {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #3D5247;
+  margin: 0 0 14px 0;
+}
+
+.si-tour-meta-box {
+  background: #FAF6F0;
+  border: 1px solid #E9DFC9;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: #0A2E20;
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.si-tour-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px 0;
+}
+
+.si-tour-highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12.8px;
+  color: #274034;
+  margin-bottom: 6px;
+  line-height: 1.45;
+}
+
+.si-check-dot {
+  color: #C5A059;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.si-tour-actions {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #EFE7D6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.si-btn-primary {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 50px;
+  background: #0A2E20;
+  color: #FAF6F0;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.si-btn-primary:hover {
+  background: #134832;
+  color: #FFFFFF;
+}
+
+.si-btn-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 50px;
+  background: #1E8E4E;
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+}
+
+.si-btn-wa:hover {
+  background: #17733E;
+  color: #FFFFFF;
+}
+
+/* Detail Page Layout */
+.si-detail-facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.si-fact-card {
+  background: #FFFFFF;
+  border: 1px solid #E5D9C3;
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.si-fact-lbl {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #9A7426;
+  margin-bottom: 6px;
+}
+
+.si-fact-val {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0A2E20;
+  line-height: 1.45;
+}
+
+.si-conflict-alert {
+  background: #FFFBEB;
+  border: 1.5px solid #D97706;
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 26px;
+  color: #78350F;
+}
+
+.si-conflict-title {
+  font-weight: 800;
+  font-size: 14px;
+  margin: 0 0 4px 0;
+  color: #92400E;
+}
+
+.si-conflict-text {
+  margin: 0;
+  font-size: 13.8px;
+  line-height: 1.55;
+}
+
+.si-detail-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.si-detail-card {
+  background: #FFFFFF;
+  border: 1px solid #E5D9C3;
+  border-radius: 16px;
+  padding: 26px 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 6px 20px rgba(6, 31, 22, 0.05);
+}
+
+.si-detail-heading {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: #0A2E20;
+  margin: 0 0 14px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #EFE7D6;
+}
+
+.si-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.si-gallery-tile {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #E5D9C3;
+  background: #061F16;
+  cursor: pointer;
+  padding: 0;
+  aspect-ratio: 4 / 3;
+}
+
+.si-gallery-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.si-gallery-tile:hover img {
+  transform: scale(1.06);
+}
+
+.si-gallery-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px 10px 8px;
+  background: linear-gradient(180deg, transparent, rgba(6, 31, 22, 0.9));
+  color: #FAF6F0;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: left;
+  line-height: 1.35;
+}
+
+.si-schedule-notice {
+  background: #FAF6F0;
+  border-left: 4px solid #C5A059;
+  border-radius: 10px;
+  padding: 18px 20px;
+  color: #1E382B;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.si-sidebar-card {
+  background: linear-gradient(160deg, #061F16 0%, #0A2E20 100%);
+  color: #FAF6F0;
+  border-radius: 18px;
+  padding: 26px 24px;
+  border: 1.5px solid rgba(212, 175, 55, 0.45);
+  box-shadow: 0 12px 30px rgba(6, 31, 22, 0.16);
+}
+
+.si-sidebar-card h3 {
+  font-family: 'Cinzel', Georgia, serif;
+  color: #E8C766;
+  font-size: 20px;
+  margin: 0 0 10px 0;
+}
+
+.si-sidebar-card p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: rgba(250, 246, 240, 0.9);
+  margin: 0 0 18px 0;
+}
+
+.si-sidebar-btn-gold {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #D4AF37, #C5A059);
+  color: #061F16;
+  font-weight: 800;
+  font-size: 13.5px;
+  text-decoration: none;
+  margin-bottom: 10px;
+}
+
+.si-sidebar-btn-wa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  border-radius: 50px;
+  background: #25D366;
+  color: #061F16;
+  font-weight: 800;
+  font-size: 13.5px;
+  text-decoration: none;
+  margin-bottom: 16px;
+}
+
+.si-sidebar-phones {
+  border-top: 1px solid rgba(212, 175, 55, 0.25);
+  padding-top: 14px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.si-sidebar-phones a {
+  color: #E8C766;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+/* Lightbox Modal */
+.si-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(6, 18, 13, 0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.si-lightbox.open {
+  display: flex;
+}
+
+.si-lightbox-inner {
+  position: relative;
+  max-width: 900px;
+  width: 100%;
+  text-align: center;
+}
+
+.si-lightbox-img {
+  max-width: 100%;
+  max-height: 76vh;
+  border-radius: 12px;
+  border: 2px solid rgba(212, 175, 55, 0.45);
+  object-fit: contain;
+}
+
+.si-lightbox-cap {
+  color: #FAF6F0;
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.si-lightbox-close {
+  position: absolute;
+  top: -14px;
+  right: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #D4AF37;
+  background: #061F16;
+  color: #FAF6F0;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.si-empty-box {
+  background: #FFFFFF;
+  border: 1px solid #E5D9C3;
+  border-radius: 16px;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+@media (max-width: 991px) {
+  .si-states-grid,
+  .si-tours-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .si-detail-facts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .si-detail-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .si-page-hero {
+    padding: 40px 0 34px;
+  }
+  .si-states-grid,
+  .si-tours-grid,
+  .si-gallery-grid,
+  .si-detail-facts {
+    grid-template-columns: 1fr;
+  }
+  .si-state-card {
+    height: 310px;
+  }
+  .si-detail-card {
+    padding: 20px 18px;
+  }
+  .si-tour-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* Telugu Script Typography Polish (Avoid Cinzel tracking/uppercase stretch on Telugu) */
+html.dodla-lang-te .si-hero-title,
+body.dodla-lang-te .si-hero-title,
+html.dodla-lang-te .si-state-name,
+body.dodla-lang-te .si-state-name,
+html.dodla-lang-te .si-tour-title,
+body.dodla-lang-te .si-tour-title,
+html.dodla-lang-te .si-detail-heading,
+body.dodla-lang-te .si-detail-heading,
+html.dodla-lang-te .si-sidebar-card h3,
+body.dodla-lang-te .si-sidebar-card h3 {
+  font-family: 'Noto Sans Telugu', 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 0.01em;
+  line-height: 1.38;
+  text-transform: none;
+}
+
+html.dodla-lang-te .si-hero-badge,
+body.dodla-lang-te .si-hero-badge,
+html.dodla-lang-te .si-state-tag,
+body.dodla-lang-te .si-state-tag,
+html.dodla-lang-te .si-fact-lbl,
+body.dodla-lang-te .si-fact-lbl {
+  letter-spacing: 0.02em;
+  text-transform: none;
+}

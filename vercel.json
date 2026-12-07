@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/destination.html",
+      "destination": "/special-itineraries.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/www.dodlastoursandtravels.in/destination.html",
+      "destination": "/www.dodlastoursandtravels.in/special-itineraries.html",
+      "statusCode": 301
+    }
+  ]
+}

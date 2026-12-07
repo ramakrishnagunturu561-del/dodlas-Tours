@@ -61,7 +61,25 @@
   "Domestic Holiday Tours": "దేశీయ హాలిడే టూర్స్",
   "International Tours": "అంతర్జాతీయ టూర్స్",
   "Complete Tour Packages": "సంపూర్ణ టూర్ ప్యాకేజీలు",
-  "Destinations": "గమ్యస్థానాలు",
+  "Special Itineraries": "ప్రత్యేక యాత్రలు",
+  "Special Itineraries ▾": "ప్రత్యేక యాత్రలు ▾",
+  "Explore Special Itineraries": "ప్రత్యేక యాత్రలను వీక్షించండి",
+  "Explore All Special Itineraries": "అన్ని ప్రత్యేక యాత్రలను చూడండి",
+  "Explore Special Itineraries Across India": "భారతదేశంలోని ప్రత్యేక యాత్రలు",
+  "Special Itineraries (11 States • 45 Tours)": "ప్రత్యేక యాత్రలు (11 రాష్ట్రాలు • 45 యాత్రలు)",
+  "— 11 STATES • 45 SPECIAL CIRCUITS —": "— 11 రాష్ట్రాలు • 45 ప్రత్యేక యాత్రలు —",
+  "Andhra Pradesh": "ఆంధ్రప్రదేశ్",
+  "6 Tours": "6 యాత్రలు",
+  "Rajasthan": "రాజస్థాన్",
+  "4 Tours": "4 యాత్రలు",
+  "Maharashtra": "మహారాష్ట్ర",
+  "9 Tours": "9 యాత్రలు",
+  "Tamil Nadu": "తమిళనాడు",
+  "Uttar Pradesh": "ఉత్తరప్రదేశ్",
+  "2027 Special": "2027 ప్రత్యేక యాత్ర",
+  "Special Itineraries Across India — Dodla's Tours & Travels": "భారతదేశంలోని ప్రత్యేక యాత్రలు — దొడ్ల టూర్స్ & ట్రావెల్స్",
+  "Tour Itinerary Details — Dodla's Tours & Travels": "యాత్ర వివరాల పట్టిక — దొడ్ల టూర్స్ & ట్రావెల్స్",
+  "Destinations": "ప్రత్యేక యాత్రలు",
   "Services": "సేవలు",
   "Our Services": "మా సేవలు",
   "Gallery": "గ్యాలరీ",
@@ -3308,23 +3326,26 @@
 
   function applyLanguage(lang) {
     if (lang === 'te') {
-      document.documentElement.classList.add('dodla-lang-te');
-      document.body.classList.add('dodla-lang-te');
+      document.documentElement.classList.add('dodla-lang-te', 'lang-te');
+      document.body.classList.add('dodla-lang-te', 'lang-te');
       document.documentElement.setAttribute('lang', 'te');
     } else {
-      document.documentElement.classList.remove('dodla-lang-te');
-      document.body.classList.remove('dodla-lang-te');
+      document.documentElement.classList.remove('dodla-lang-te', 'lang-te');
+      document.body.classList.remove('dodla-lang-te', 'lang-te');
       document.documentElement.setAttribute('lang', 'en');
     }
 
-    if (origDocTitle === null) {
-      origDocTitle = document.title;
-    }
-    if (lang === 'te') {
-      var titleTe = getTranslation(origDocTitle);
-      if (titleTe) document.title = titleTe;
-    } else if (origDocTitle) {
-      document.title = origDocTitle;
+    var hasSpecialApp = !!(document.getElementById('specialItinerariesApp') || document.getElementById('specialItineraryDetailApp'));
+    if (!hasSpecialApp) {
+      if (origDocTitle === null) {
+        origDocTitle = document.title;
+      }
+      if (lang === 'te') {
+        var titleTe = getTranslation(origDocTitle);
+        if (titleTe) document.title = titleTe;
+      } else if (origDocTitle) {
+        document.title = origDocTitle;
+      }
     }
 
     // Update active state on all toggle buttons
@@ -3351,7 +3372,7 @@
     
     var blocks = rootNode.querySelectorAll(blockSelector);
     blocks.forEach(function(el) {
-      if (el.closest('.luxury-lang-switch') || el.closest('#dodlaUpcomingModal, #dodlaUpcomingCard, #dodlaUpcomingTicker') || el.closest('script') || el.closest('style')) return;
+      if (el.closest('.luxury-lang-switch') || el.closest('#dodlaUpcomingModal, #dodlaUpcomingCard, #dodlaUpcomingTicker, #specialItinerariesApp, #specialItineraryDetailApp') || el.closest('script') || el.closest('style')) return;
       if (el.querySelector('a, button, input, select, textarea, form, [onclick], .luxury-dropdown, .dropdown-menu')) {
         return;
       }
@@ -3410,7 +3431,7 @@
             return NodeFilter.FILTER_REJECT;
           }
           if (node.parentElement.closest('.luxury-lang-switch') || 
-              node.parentElement.closest('#dodlaUpcomingModal, #dodlaUpcomingCard, #dodlaUpcomingTicker') ||
+              node.parentElement.closest('#dodlaUpcomingModal, #dodlaUpcomingCard, #dodlaUpcomingTicker, #specialItinerariesApp, #specialItineraryDetailApp') ||
               node.parentElement.closest('[data-i18n-translated="true"]')) {
             return NodeFilter.FILTER_REJECT;
           }
@@ -3454,6 +3475,7 @@
   function translateInputs(rootNode, lang) {
     var inputs = rootNode.querySelectorAll('input[placeholder], textarea[placeholder]');
     inputs.forEach(function(el) {
+      if (el.closest('#specialItinerariesApp, #specialItineraryDetailApp')) return;
       var ph = el.getAttribute('placeholder');
       if (!ph) return;
 
@@ -3568,6 +3590,12 @@
     });
 
     observer.observe(document.body, { childList: true, subtree: true });
+
+    window.addEventListener('pageshow', function(e) {
+      if (e.persisted) {
+        applyLanguage(getCurrentLang());
+      }
+    });
   }
 
   if (document.readyState === 'loading') {

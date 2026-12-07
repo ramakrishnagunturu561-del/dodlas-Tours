@@ -411,7 +411,7 @@
     var path = (window.location.pathname || '').toLowerCase();
     if (!path || path.charAt(path.length - 1) === '/') return true;
     var file = path.split('/').pop();
-    return file === '' || file === 'index.html' || file === 'index' || file === 'index.htm';
+    return file === '' || file === 'index.php' || file === 'index.html' || file === 'index' || file === 'index.htm';
   }
 
   function clearLegacyDismissedFlags() {
