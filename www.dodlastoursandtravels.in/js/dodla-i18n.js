@@ -3257,7 +3257,14 @@
   "Panchamuga Anjaneyar • Departure": "పంచముఖ ఆంజనేయ స్వామి • తిరుగు విమానం",
   "Begin the final morning at revered Sri Panchamuga Anjaneyar Temple in Colombo seeking five-faced Hanuman's protective blessings. Transfer smoothly to Bandaranaike International Airport for your return flight home with timeless Ramayana memories.": "ఉదయం కొలంబోలోని పవిత్ర శ్రీ పంచముఖ ఆంజనేయ స్వామి ఆలయ దర్శనం. అనంతరం కొలంబో అంతర్జాతీయ విమానాశ్రయం నుండి మధురమైన రామాయణ స్మృతులతో స్వదేశానికి తిరుగు విమానం.",
   "Sri Panchamuga Anjaneyar Temple (Colombo), Airport Transfer": "శ్రీ పంచముఖ ఆంజనేయ ఆలయం (కొలంబో), ఎయిర్‌పోర్ట్",
-  "Airport Coach Transfer • Homebound Flight": "ఎయిర్‌పోర్ట్ బదిలీ • తిరుగు విమాన ప్రయాణం"
+  "Airport Coach Transfer • Homebound Flight": "ఎయిర్‌పోర్ట్ బదిలీ • తిరుగు విమాన ప్రయాణం",
+  "12 Holiday Destinations": "12 సెలవు గమ్యస్థానాలు",
+  "Ooty – Coonoor – Kodaikanal Tour": "ఊటీ – కూనూర్ – కొడైకెనాల్ టూర్",
+  "Coorg – Wayanad – Mysore Tour": "కూర్గ్ – వాయనాడ్ – మైసూర్ టూర్",
+  "Kerala – Tamil Nadu Holiday Tour": "కేరళ – తమిళనాడు హాలిడే టూర్",
+  "Karnataka – Goa Holiday Tour": "కర్ణాటక – గోవా హాలిడే టూర్",
+  "Lakshadweep Holiday Package": "లక్షద్వీప్ హాలిడే ప్యాకేజీ",
+  "Pondicherry – Mahabalipuram – Chennai Tour": "పాండిచ్చేరి – మహాబలిపురం – చెన్నై టూర్"
 };
 
   var origBlockHtml = new WeakMap();

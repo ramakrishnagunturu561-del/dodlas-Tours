@@ -69,7 +69,7 @@ require __DIR__ . '/includes/header.php';
         </div>
         <div class="package-card-lux" data-category="pilgrimage">
           <div class="package-media-wrap">
-            <img src="images/amarnadh/baltal.jpg" alt="Amarnath & Kashmir Shivalinga Yatra" class="package-media-img" loading="lazy">
+            <img src="images/Reservation/amarnath.jpg" alt="Amarnath & Kashmir Shivalinga Yatra" class="package-media-img" loading="lazy">
             <div class="package-duration-pill">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
               <span>16 Days</span>
@@ -100,7 +100,7 @@ require __DIR__ . '/includes/header.php';
         </div>
         <div class="package-card-lux" data-category="pilgrimage">
           <div class="package-media-wrap">
-            <img src="adminpanel/public/news/SWAMY.jpeg" alt="108 Vaishnava Divya Desala Yatra" class="package-media-img" loading="lazy">
+            <img src="images/pilgrimage/srirangam-gopuram.webp" alt="108 Vaishnava Divya Desala Yatra" class="package-media-img" style="object-position: center 20%;" loading="lazy">
             <div class="package-duration-pill">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
               <span>17 Days</span>
@@ -131,7 +131,7 @@ require __DIR__ . '/includes/header.php';
         </div>
         <div class="package-card-lux" data-category="pilgrimage">
           <div class="package-media-wrap">
-            <img src="images/Home-4/temple.jpg" alt="Kailash Manasarovar Sacred Expedition" class="package-media-img" loading="lazy">
+            <img src="images/pilgrimage/mount-kailash.webp" alt="Kailash Manasarovar Sacred Expedition" class="package-media-img" loading="lazy">
             <div class="package-duration-pill">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
               <span>11 Days</span>
@@ -224,7 +224,7 @@ require __DIR__ . '/includes/header.php';
         </div>
         <div class="package-card-lux" data-category="pilgrimage">
           <div class="package-media-wrap">
-            <img src="images/south/Varadharajar.jpg" alt="South India Maha Temple Circuit" class="package-media-img" loading="lazy">
+            <img src="images/pilgrimage/padmanabhaswamy-temple.webp" alt="South India Maha Temple Circuit" class="package-media-img" style="object-position: center 25%;" loading="lazy">
             <div class="package-duration-pill">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
               <span>15 Days</span>
@@ -255,7 +255,7 @@ require __DIR__ . '/includes/header.php';
         </div>
         <div class="package-card-lux" data-category="pilgrimage">
           <div class="package-media-wrap">
-            <img src="images/north/Ayodhya.jpg" alt="North India Teertha & Jyotirlinga Yatra" class="package-media-img" loading="lazy">
+            <img src="images/pilgrimage/kashi-vishwanath.webp" alt="North India Teertha & Jyotirlinga Yatra" class="package-media-img" style="object-position: center 40%;" loading="lazy">
             <div class="package-duration-pill">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
               <span>14 Days</span>
