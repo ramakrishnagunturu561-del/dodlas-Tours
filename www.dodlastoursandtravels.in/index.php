@@ -452,7 +452,7 @@ require __DIR__ . '/includes/header.php';
 
           <!-- Founder Tribute Card -->
           <div class="founder-tribute-card">
-            <img src="images/luxury/founder_portrait.jpg" alt="Dodla Hemanth Kumar Managing Director" class="founder-portrait-img">
+            <img src="images/luxury/dodla-founder.webp" alt="Late Sri Dodla Ramarao — Founder, Dodla's Tours &amp; Travels" class="founder-portrait-img">
             <div>
               <div class="founder-quote">
                 &ldquo;Service to pilgrims is service to God.&rdquo;

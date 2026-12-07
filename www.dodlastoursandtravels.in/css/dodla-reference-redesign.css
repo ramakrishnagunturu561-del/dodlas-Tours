@@ -4760,17 +4760,17 @@ h4.reservation-room_name,
 
 /* Navbar unified desktop sizing (Enlarged & ExtraBold 800 in English & Telugu, generous centered spacing) */
 .luxury-navbar {
-  min-height: 92px !important;
-  padding: 12px 0 !important;
-  gap: 20px !important;
+  min-height: 94px !important;
+  padding: 10px 0 !important;
+  gap: 22px !important;
 }
 .luxury-navbar .original-brand-logo,
 .luxury-brand .original-brand-logo,
 .luxury-brand img {
-  height: 56px !important;
-  max-height: 58px !important;
+  height: 70px !important;
+  max-height: 72px !important;
   width: auto !important;
-  max-width: 180px !important;
+  max-width: 245px !important;
   object-fit: contain !important;
 }
 .luxury-nav-menu {
@@ -5112,8 +5112,8 @@ h4.reservation-room_name,
 /* Our Heritage 3-Column Section */
 .heritage-lux-wrap {
   display: grid;
-  grid-template-columns: 1.1fr 1fr 1.1fr;
-  gap: 36px;
+  grid-template-columns: 1.02fr 0.96fr 1.24fr;
+  gap: 32px;
   align-items: center;
   padding: 40px 0;
 }
@@ -5153,44 +5153,56 @@ h4.reservation-room_name,
 .founder-tribute-card {
   background: #FFFDF9;
   border: 1.5px solid #E5D5AA;
-  border-radius: 16px;
-  padding: 16px;
+  border-radius: 18px;
+  padding: 22px 24px;
+  min-height: 184px;
+  width: 100%;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 22px;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 6px 18px rgba(6, 31, 22, 0.05);
+  box-shadow: 0 8px 24px rgba(6, 31, 22, 0.06);
 }
 .founder-tribute-card::after {
   content: '🪷';
   position: absolute;
-  right: -10px;
-  bottom: -10px;
-  font-size: 60px;
+  right: -6px;
+  bottom: -8px;
+  font-size: 72px;
   opacity: 0.12;
 }
 .founder-portrait-img {
-  width: 72px;
-  height: 84px;
+  width: 106px;
+  height: 132px;
   object-fit: cover;
-  border-radius: 8px;
-  border: 1px solid #D4AF37;
+  object-position: center 12%;
+  border-radius: 10px;
+  border: 2px solid #D4AF37;
   flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(6, 31, 22, 0.12);
 }
 .founder-quote {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 14px;
+  font-size: 16px;
+  line-height: 1.45;
   color: #0A2E20;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 .founder-name {
-  font-size: 11.5px;
+  font-size: 12.5px;
+  line-height: 1.35;
   font-weight: 700;
   color: #C5A059;
   text-transform: uppercase;
   letter-spacing: 0.08em;
+  margin-bottom: 3px;
+}
+.founder-tribute-card small {
+  font-size: 12.5px !important;
+  display: inline-block;
 }
 
 /* Sacred Moments 7-Card Grid */
@@ -5742,55 +5754,68 @@ html.dodla-lang-te .hero-title-group,
     letter-spacing: 0.05em !important;
   }
   .luxury-navbar {
-    min-height: 90px !important;
-    gap: 12px !important;
+    min-height: 92px !important;
+    padding: 10px 0 !important;
+    gap: 14px !important;
   }
   .luxury-navbar .original-brand-logo,
   .luxury-brand .original-brand-logo,
   .luxury-brand img {
-    height: 48px !important;
-    max-height: 50px !important;
-    max-width: 148px !important;
+    height: 55px !important;
+    max-height: 56px !important;
+    max-width: 196px !important;
   }
   .luxury-nav-menu {
     flex: 1 1 auto !important;
     justify-content: center !important;
-    gap: 8px !important;
+    gap: 6px !important;
   }
   .luxury-nav-link {
-    font-size: 16.5px !important;
+    font-size: 16px !important;
     font-weight: 800 !important;
-    padding: 8px 9px !important;
+    padding: 8px 8px !important;
     letter-spacing: 0.01em !important;
   }
   .luxury-nav-item.active > .luxury-nav-link,
   .luxury-nav-link.active {
-    font-size: 16.5px !important;
+    font-size: 16px !important;
     font-weight: 800 !important;
-    padding: 8px 13px !important;
+    padding: 8px 12px !important;
+  }
+  html.dodla-lang-te .luxury-nav-link,
+  html.dodla-lang-te .luxury-nav-item.active > .luxury-nav-link {
+    font-size: 15px !important;
+    padding: 8px 6px !important;
   }
   .luxury-nav-cta .btn-gold-pill {
     padding: 10px 14px !important;
-    min-width: 142px !important;
+    min-width: 138px !important;
     height: 44px !important;
-    font-size: 15.5px !important;
+    font-size: 15px !important;
     font-weight: 800 !important;
     gap: 5px !important;
   }
 }
 
 @media (max-width: 1415px) and (min-width: 1351px) {
+  .luxury-navbar .original-brand-logo,
+  .luxury-brand .original-brand-logo,
+  .luxury-brand img {
+    height: 52px !important;
+    max-height: 54px !important;
+    max-width: 186px !important;
+  }
   .luxury-nav-menu {
-    gap: 5px !important;
+    gap: 4px !important;
   }
   .luxury-nav-link {
-    font-size: 15.5px !important;
-    padding: 8px 7px !important;
+    font-size: 15px !important;
+    padding: 8px 6px !important;
   }
   .luxury-nav-item.active > .luxury-nav-link,
   .luxury-nav-link.active {
-    font-size: 15.5px !important;
-    padding: 8px 11px !important;
+    font-size: 15px !important;
+    padding: 8px 10px !important;
   }
 }
 
@@ -5810,16 +5835,16 @@ html.dodla-lang-te .hero-title-group,
     font-weight: 700 !important;
   }
   .luxury-navbar {
-    min-height: 84px !important;
-    padding: 10px 0 !important;
+    min-height: 86px !important;
+    padding: 8px 0 !important;
     gap: 10px !important;
   }
   .luxury-navbar .original-brand-logo,
   .luxury-brand .original-brand-logo,
   .luxury-brand img {
-    height: 54px !important;
-    max-height: 56px !important;
-    max-width: 185px !important;
+    height: 68px !important;
+    max-height: 70px !important;
+    max-width: 240px !important;
   }
   .mobile-nav-toggle {
     display: flex !important;
@@ -5889,7 +5914,7 @@ html.dodla-lang-te .hero-title-group,
     font-weight: 700 !important;
   }
   .luxury-navbar {
-    min-height: 72px !important;
+    min-height: 76px !important;
     padding: 8px 0 !important;
     gap: 8px !important;
   }
@@ -5900,9 +5925,9 @@ html.dodla-lang-te .hero-title-group,
   .luxury-navbar .original-brand-logo,
   .luxury-brand .original-brand-logo,
   .luxury-brand img {
-    height: 44px !important;
-    max-height: 46px !important;
-    max-width: 155px !important;
+    height: 56px !important;
+    max-height: 58px !important;
+    max-width: 198px !important;
   }
   .luxury-nav-cta {
     gap: 6px !important;
@@ -6726,7 +6751,7 @@ html.dodla-lang-te .itinerary-card-desc,
   }
 
   .luxury-navbar {
-    min-height: 62px !important;
+    min-height: 64px !important;
     padding: 6px 0 !important;
     gap: 6px !important;
     flex-wrap: nowrap !important;
@@ -6741,9 +6766,9 @@ html.dodla-lang-te .itinerary-card-desc,
   .luxury-navbar .original-brand-logo,
   .luxury-brand .original-brand-logo,
   .luxury-brand img {
-    height: 38px !important;
-    max-height: 40px !important;
-    max-width: 128px !important;
+    height: 46px !important;
+    max-height: 48px !important;
+    max-width: 162px !important;
     width: auto !important;
   }
 
@@ -6816,19 +6841,25 @@ html.dodla-lang-te .itinerary-card-desc,
 
   /* Founder tribute card (prevents ::after emoji scrollWidth > clientWidth) */
   .founder-tribute-card {
-    padding: 14px !important;
-    gap: 12px !important;
+    padding: 18px !important;
+    gap: 16px !important;
+    min-height: auto !important;
   }
 
   .founder-tribute-card::after {
     right: 4px !important;
     bottom: 0 !important;
-    font-size: 40px !important;
+    font-size: 46px !important;
   }
 
   .founder-portrait-img {
-    width: 60px !important;
-    height: 70px !important;
+    width: 82px !important;
+    height: 102px !important;
+    object-position: center 12% !important;
+  }
+
+  .founder-quote {
+    font-size: 14.5px !important;
   }
 
   /* About page trust strip & slideshow height */
@@ -6909,16 +6940,16 @@ html.dodla-lang-te .itinerary-card-desc,
   }
 
   .luxury-navbar {
-    min-height: 56px !important;
+    min-height: 58px !important;
     gap: 4px !important;
   }
 
   .luxury-navbar .original-brand-logo,
   .luxury-brand .original-brand-logo,
   .luxury-brand img {
-    height: 31px !important;
-    max-height: 32px !important;
-    max-width: 92px !important;
+    height: 36px !important;
+    max-height: 38px !important;
+    max-width: 124px !important;
   }
 
   .luxury-nav-cta {
